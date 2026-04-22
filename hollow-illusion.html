@@ -245,8 +245,8 @@ function handleMCQ(id, letter, correct) {
 function renderSidebar() {
   const SERIES = [
     {icon:'◉', title:'The Brief', file:'hook.html'},
-    {num:1, title:'The Base Squeeze', file:'base-squeeze.html'},
-    {num:2, title:'The Shrinkflation Scam', file:'shrinkflation-scam.html'},
+    {num:1, title:'The Shrinkflation Scam', file:'shrinkflation-scam.html'},
+    {num:2, title:'The Base Squeeze', file:'base-squeeze.html'},
     {num:3, title:'The Hollow Illusion', current:true},
     {icon:'★', title:'The Verdict', file:'closure.html'},
   ];
@@ -323,7 +323,7 @@ function s0() {
   <div class="step-label">Challenge 3 · The Setup</div>
   <div class="step-title">One question about a glass of a drink.</div>
 
-  ${pip(`You've cracked the cuboid trick. You've cracked the cylinder trick.<br>This one is about a cone — and it's the most surprising of all.`)}
+  ${pip(`Two shapes down. This one's a cone — and it's the most surprising yet.`)}
 
   <div class="restaurant-card">
     <div class="rc-eyebrow">Café Cono · Signature Drink</div>
@@ -347,7 +347,7 @@ function s1() {
   <div class="step-label">Predict · Take a Guess</div>
   <div class="step-title">The drink fills 80% of the glass height. How much is that?</div>
 
-  ${pip(`Look at the glass. The liquid reaches 80% of the way up. That gap at the top looks small.<br>Before any calculation — what fraction of the glass do you think is filled?`)}
+  ${pip(`Liquid at 80% height. That gap at the top looks tiny.<br>Before any maths — how full do you think it actually is?`)}
 
   <div class="vis-area">
     <svg viewBox="0 0 340 240" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto">
@@ -399,7 +399,7 @@ function s2() {
   <div class="step-label">Observe · The Shape</div>
   <div class="step-title">Every level of this glass is a different size.</div>
 
-  ${pip(`Before any maths — just look at the glass. Tap the bottom and top to see what's different.`)}
+  ${pip(`Tap the bottom and top. See what's different.`)}
 
   <div class="vis-area">
     <div style="position:relative;display:inline-block">
@@ -435,7 +435,7 @@ function s2() {
   </div>
 
   <div class="feedback" id="s2-insight" style="display:none">
-    Every level of this glass is a different-sized circle. The width keeps growing as you go up. This is what makes a cone's volume behave so differently — and so surprisingly.
+    Every level is a different circle. Tiny at the bottom, large at the top. That's what makes a cone surprising.
   </div>
 
   <div class="nav-row"><button class="btn" id="btn-s2" onclick="next()" disabled>Next →</button></div>`;
@@ -470,7 +470,7 @@ function s3() {
   <div class="step-label">Discover · Similar Triangles</div>
   <div class="step-title">The radius grows predictably with height.</div>
 
-  ${pip(`Look at the cone from the side — the walls are straight lines. That straight wall is the key. Pick a height to see the radius at that level.`)}
+  ${pip(`Straight walls. That's the key. Pick a height to see the radius at that level.`)}
 
   <div class="vis-area">
     <svg viewBox="0 0 320 260" style="width:100%;max-width:320px;height:auto;display:block;margin:0 auto" id="s3-svg">
@@ -598,11 +598,10 @@ function s4() {
   </div>
 
   <div class="feedback" id="fb-s4">
-    The radius halved → but area = πr². When r = R/2 → area = π(R/2)² = πR²/4.<br>
-    <strong>Just 25% of the full circle.</strong> Not 50%. The radius-squared effect from Challenge 2 is back — here it means the circular slices near the bottom are tiny, and the slices near the top are huge.
+    r = R/2 → area = πR²/4 → just 25%. Not 50%. Bottom slices are tiny. Top slices are massive.
   </div>
   <div class="feedback wrong-fb" id="fb-s4-wrong">
-    Remember from Challenge 2: area = πr². If the radius halves, area = π(R/2)² = πR²/4. Squaring the radius means the area drops much faster than the radius.
+    Area = πr². Halve r → area = (R/2)² = R²/4. Squaring drops it fast.
   </div>
 
   <div class="vis-area" id="s4-circles" style="display:none">
@@ -631,7 +630,7 @@ function s4() {
   </div>
 
   <div class="callout hidden" id="s4-callout">
-    Radius grows linearly with height. But area grows as radius <strong>squared</strong> — much faster near the top than near the bottom. The slices at the top are disproportionately large. This is why volume accumulates slowly at first and surges near the rim.
+    Radius: linear. Area: squared. Volume surges near the rim — trickles near the tip.
   </div>
 
   <div class="nav-row"><button class="btn" id="btn-s4" onclick="next()" disabled>See it live →</button></div>`;
@@ -660,7 +659,7 @@ function s5() {
   <div class="step-label">Simulate · Fill It Up</div>
   <div class="step-title">Drag the slider. Watch volume accumulate.</div>
 
-  ${pip(`Radius grows linearly. Area grows as radius squared. So volume grows as height <em>cubed</em>. Drag the slider and see it happen.`)}
+  ${pip(`Volume grows as height <em>cubed</em>. Drag and see.`)}
 
   <div class="slider-block">
     <div class="slider-block-label">Fill height</div>
@@ -691,9 +690,32 @@ function s5() {
 
   <div class="callout hidden" id="s5-callout"></div>
 
-  <div class="nav-row"><button class="btn" id="btn-s5" onclick="next()" disabled>Apply this to the glass →</button></div>`;
+  <!-- Formula beats — appear after 80% height is explored -->
+  <div id="f-beat-0" class="callout" style="display:none">
+    <strong>r at height h = (h/H) × R</strong><br>
+    <span style="opacity:0.8;font-size:13px">Radius scales linearly — at 50% height, radius is 50% of R.</span>
+  </div>
+  <div id="f-beat-1" class="callout" style="display:none">
+    <strong>Circle area = π × r² = π × (h/H)² × R²</strong><br>
+    <span style="opacity:0.8;font-size:13px">Area scales as height <em>squared</em> — at 50% height, area is only 25%.</span>
+  </div>
+  <div id="f-beat-2" class="callout" style="display:none">
+    <strong>Volume = ⅓ × area × h → scales as (h/H)³</strong><br>
+    <span style="opacity:0.8;font-size:13px">Each layer's area is already h² — then multiply by h again. Height cubed.</span>
+  </div>
+  <div id="f-beat-3" class="callout" style="display:none">
+    <strong>At 80% height: (0.8)³ = <strong style="color:var(--yellow)">0.512</strong> → 51.2% volume</strong><br>
+    <span style="opacity:0.8;font-size:13px">That small gap at the top (just 20% of height) holds the other 48.8% of the drink.</span>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn" id="btn-f-beat" onclick="nextFormulaBeat()" style="display:none">See why →</button>
+    <button class="btn" id="btn-s5" onclick="next()" disabled style="margin-left:10px">Apply to the glass →</button>
+  </div>`;
 }
 let s5KeysSeen = new Set();
+let s5FormulaBeat = 0;
+let s5FormulaStarted = false;
 function updateFill() {
   const pct = parseInt(document.getElementById('fill-slider').value);
   const h = pct/100;
@@ -710,23 +732,35 @@ function updateFill() {
   const callout = document.getElementById('s5-callout');
   let msg = null;
   if (pct >= 48 && pct <= 52) {
-    msg = `<strong>Halfway up</strong> — but only <strong>${volPct}%</strong> of the volume. The bottom half of the glass contains almost nothing.`;
+    msg = `<strong>Halfway up</strong> — but only <strong>${volPct}%</strong> of the volume. The bottom half holds almost nothing.`;
     s5KeysSeen.add('50');
   } else if (pct >= 78 && pct <= 82) {
-    msg = `<strong>80% height</strong> — but only <strong>${volPct}%</strong> of the volume. You need that top 20% for the other half.`;
+    msg = `<strong>80% height</strong> — but only <strong>${volPct}%</strong> of the volume. Not 80%. Not 64%. Why?`;
     s5KeysSeen.add('80');
   } else if (pct >= 88 && pct <= 92) {
-    msg = `<strong>90% height</strong> — finally <strong>${volPct}%</strong> of the volume. Nearly all the volume lives at the top.`;
+    msg = `<strong>90% height</strong> — finally <strong>${volPct}%</strong> of the volume. Almost all of it lives at the top.`;
     s5KeysSeen.add('90');
   } else if (pct === 100) {
-    msg = `Full glass — <strong>100%</strong>. The last 10% of height held 27.1% of the volume.`;
+    msg = `Full glass — <strong>100%</strong>. The last 10% of height held over 27% of the volume.`;
     s5KeysSeen.add('100');
   }
   if (msg) {
     callout.classList.remove('hidden');
     callout.innerHTML = msg;
   }
-  if (s5KeysSeen.size >= 2) {
+  // Trigger formula reveal when 80% height is explored
+  if (s5KeysSeen.has('80') && !s5FormulaStarted) {
+    s5FormulaStarted = true;
+    document.getElementById('f-beat-0').style.display = 'block';
+    document.getElementById('btn-f-beat').style.display = 'block';
+  }
+}
+function nextFormulaBeat() {
+  s5FormulaBeat++;
+  const el = document.getElementById('f-beat-' + s5FormulaBeat);
+  if (el) el.style.display = 'block';
+  if (s5FormulaBeat >= 3) {
+    document.getElementById('btn-f-beat').style.display = 'none';
     document.getElementById('btn-s5').disabled = false;
   }
 }
@@ -765,8 +799,7 @@ function s6() {
   </div>
 
   <div class="callout">
-    That gap at the top — the top 20% of height — holds <strong>48.8%</strong> of the total volume.<br>
-    Half the drink lives in a gap that looks like a sliver.
+    That tiny gap at the top? It holds <strong>48.8%</strong> of the total drink.
   </div>
 
   <div class="pred-resolution show">
@@ -775,18 +808,17 @@ function s6() {
 
   <div class="practice-box" style="margin-top:18px">
     <div class="practice-label">🏋️ Practice Question</div>
-    <div class="q-text" style="margin-bottom:12px">An ice cream cone is filled to 75% of its height. What fraction of its capacity is actually filled?</div>
+    <div class="q-text" style="margin-bottom:12px">A cone cup is filled exactly halfway up. What fraction of its total capacity is actually filled?</div>
     <div class="options">
-      ${mcqOpt('prac6','A','About 75% — same as the height', false)}
-      ${mcqOpt('prac6','B','About 56% — radius is squared, so a bit less', false)}
-      ${mcqOpt('prac6','C','About 42% — (0.75)³ = 0.422', true)}
+      ${mcqOpt('prac6','A','About 50% — halfway up = halfway full', false)}
+      ${mcqOpt('prac6','B','About 25% — radius is squared, so area is 25%', false)}
+      ${mcqOpt('prac6','C','About 12.5% — (0.5)³ = 0.125', true)}
     </div>
     <div class="feedback" id="fb-prac6">
-      0.75³ = 0.421875 — just over 42%.<br>
-      A cone that looks three-quarters full is barely two-fifths full. The radius-squared effect from Challenge 2 is still here — but now it works twice, which is why volume grows as height <em>cubed</em>.
+      0.5³ = 0.125 → 12.5%. Halfway up, only one-eighth full. Height cubed does that.
     </div>
     <div class="feedback wrong-fb" id="fb-prac6-wrong">
-      Use the formula: volume = (h/H)³ × total. At 75% height, that's (0.75)³. Try calculating it — it's smaller than you expect.
+      (h/H)³ at 50% = 0.5³ = 0.125. Option B only squares — it forgets the final ×h.
     </div>
   </div>
 
@@ -815,13 +847,13 @@ function s7() {
   <div class="step-label">Series Complete</div>
   <div class="step-title">You've cracked all three.</div>
 
-  ${pip(`The glass looked 80% full. It was 51.2% full. The gap that looked like a sliver held nearly half the drink. That's not a flaw in your perception — it's geometry.`)}
+  ${pip(`Looked 80% full. Was 51.2%. That sliver at the top held nearly half the drink. That's geometry.`)}
 
   <div class="tool-unlock">
     <span class="tool-badge">New Tool Unlocked</span>
     <span class="tool-icon">🔺</span>
     <div class="tool-name">The Hollow Illusion</div>
-    <div class="tool-desc">In a cone, volume grows as the cube of the height fraction. Fill to 80% of the height → only 51.2% of the volume. The top of the cone holds a disproportionate share — which means what looks almost full can be mathematically half empty.</div>
+    <div class="tool-desc">Volume = (h/H)³ × total. Fill to 80% height → only 51.2% volume. What looks almost full is mathematically half empty.</div>
   </div>
 
   <div class="nav-row">
@@ -837,6 +869,8 @@ function render() {
   s2Tapped = {bottom:false, top:false};
   s3SelectedH = null;
   s5KeysSeen = new Set();
+  s5FormulaBeat = 0;
+  s5FormulaStarted = false;
   renderSidebar();
   document.getElementById('frame-content').innerHTML = RENDERERS[current]();
   if (current === 5) updateFill();

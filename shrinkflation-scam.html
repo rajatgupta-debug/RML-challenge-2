@@ -279,8 +279,8 @@ function tagCorrect(id, correctLetter) {
 function renderSidebar() {
   const SERIES = [
     {icon:'◉', title:'The Brief', file:'hook.html'},
-    {num:1, title:'The Base Squeeze', file:'base-squeeze.html'},
-    {num:2, title:'The Shrinkflation Scam', current:true},
+    {num:1, title:'The Shrinkflation Scam', current:true},
+    {num:2, title:'The Base Squeeze', file:'base-squeeze.html'},
     {num:3, title:'The Hollow Illusion', file:'hollow-illusion.html'},
     {icon:'★', title:'The Verdict', file:'closure.html'},
   ];
@@ -366,12 +366,12 @@ function dimArrowH(x1, x2, y, label, color) {
 function s0() {
   // Two cans, no percentage labels, just "Original" and "New Look!"
   const origRx=66, origH=180, topY=20, leftCx=140, rightCx=370;
-  const newRx=61; // 8% narrower visually
+  const newRx=59; // 10% narrower visually
 
   return `${progressDots()}
   <div class="step-label">The Assignment</div>
   <div class="step-title">A tip just landed on your desk.</div>
-  ${pip(`A customer wrote in: <em>"I've been buying SnackCo crisps for years. The new can looks the same — but something feels off."</em><br>Your job: find out if they're right.`)}
+  ${pip(`Same can. Same price. But a customer noticed something.<br>Your job: find out if they're right.`)}
   <div class="product-block">
     <div class="product-eyebrow">SnackCo · Press Release</div>
     <div class="product-headline">✨ New Look. Same Great Taste.</div>
@@ -392,7 +392,7 @@ function s0() {
 function s1() {
   // Show cans with actual dimension values labeled
   const origRx=66, origH=180, topY=24, leftCx=130, rightCx=360;
-  const newRx=61;
+  const newRx=59; // 10% smaller
   const ry=18;
 
   return `${progressDots()}
@@ -413,7 +413,7 @@ function s1() {
       <!-- RIGHT: height annotation (same) -->
       ${dimArrowV(rightCx+newRx+14, topY+ry, topY+origH, 'h = 20 cm', '#1A6A5C')}
       <!-- RIGHT: radius annotation (smaller) -->
-      ${dimArrowH(rightCx, rightCx+newRx, topY+ry-18, 'r = 4.6 cm', '#E85D75')}
+      ${dimArrowH(rightCx, rightCx+newRx, topY+ry-18, 'r = 4.5 cm', '#E85D75')}
 
       <text x="${leftCx}" y="252" text-anchor="middle" font-family="Nunito" font-size="13" font-weight="900" fill="#5E544D">Original Can</text>
       <text x="${rightCx}" y="252" text-anchor="middle" font-family="Nunito" font-size="13" font-weight="900" fill="#1A6A5C">New Can</text>
@@ -432,7 +432,7 @@ function s1() {
       <button class="option explore" id="obs-B" onclick="obsClick('B')">
         <div class="option-num">B</div><div>The new can has a smaller radius</div>
       </button>
-      <div class="explore-reveal" id="rev-B">🎯 Yes — r dropped from 5 cm to 4.6 cm. That's an 8% reduction. Height stayed the same. Radius quietly changed.</div>
+      <div class="explore-reveal" id="rev-B">🎯 Yes — r dropped from 5 cm to 4.5 cm. That's a 10% reduction. Height stayed the same. Radius quietly changed.</div>
 
       <button class="option explore" id="obs-C" onclick="obsClick('C')">
         <div class="option-num">C</div><div>The label design looks different</div>
@@ -483,10 +483,10 @@ function s2() {
     </div>
   </div>
   <div class="feedback" id="fb-c2">
-    ✓ Exactly. <strong>Height is the dimension your eye measures on a shelf.</strong> We scan cans from the side — we see height. We almost never check width. SnackCo kept height identical and bet you wouldn't look further.
+    Height is what you see on a shelf. Width is what you miss. SnackCo bet on that.
   </div>
   <div class="feedback wrong-fb" id="fb-c2-wrong">
-    Customers compare cans by looking at them from the side — height is what you see. Width is what you miss.
+    You see height on a shelf. Width? Almost never.
   </div>
   <div class="nav-row"><button class="btn" id="btn-c2" onclick="next()" disabled>Next →</button></div>`;
 }
@@ -496,13 +496,13 @@ function s2() {
 // ═══════════════════════════════════
 function s3() {
   const origRx=60, origH=160, topY=20, leftCx=130, rightCx=355;
-  const newRx=55; // 8% smaller
+  const newRx=54; // 10% smaller
   const ry=17;
 
   return `${progressDots()}
   <div class="step-label">Step 2 · Predict</div>
-  <div class="step-title">The new can is 8% narrower. How much less are you getting?</div>
-  ${pip(`Look at the two cans. The radius dropped from 5 cm to 4.6 cm. Before calculating anything — commit to a guess.`)}
+  <div class="step-title">The new can is 10% narrower. How much less are you getting?</div>
+  ${pip(`The radius dropped from 5 cm to 4.5 cm. Before calculating anything — commit to a guess.`)}
 
   <div class="product-block">
     <svg viewBox="0 0 480 210" style="width:100%;max-width:460px;height:auto;display:block;margin:0 auto">
@@ -511,7 +511,7 @@ function s3() {
 
       <!-- radius comparison arrows -->
       ${dimArrowH(leftCx, leftCx+origRx, topY+ry-16, 'r = 5 cm', '#5E544D')}
-      ${dimArrowH(rightCx, rightCx+newRx, topY+ry-16, 'r = 4.6 cm', '#E85D75')}
+      ${dimArrowH(rightCx, rightCx+newRx, topY+ry-16, 'r = 4.5 cm', '#E85D75')}
 
       <!-- height same annotation -->
       <text x="245" y="${topY + origH/2 + 8}" text-anchor="middle" font-family="Nunito" font-size="12" font-weight="800" fill="#99908A">same height</text>
@@ -519,13 +519,13 @@ function s3() {
       <line x1="275" y1="${topY+origH/2}" x2="295" y2="${topY+origH/2}" stroke="#C9BE9F" stroke-width="1.5" stroke-dasharray="4,3"/>
 
       <text x="${leftCx}" y="200" text-anchor="middle" font-family="Nunito" font-size="12" font-weight="900" fill="#5E544D">Original</text>
-      <text x="${rightCx}" y="200" text-anchor="middle" font-family="Nunito" font-size="12" font-weight="900" fill="#B72F47">New Can (−8% radius)</text>
+      <text x="${rightCx}" y="200" text-anchor="middle" font-family="Nunito" font-size="12" font-weight="900" fill="#B72F47">New Can (−10% radius)</text>
     </svg>
   </div>
 
   <div class="question">
     <div class="q-label">🔮 Your prediction</div>
-    <div class="q-text">Radius reduced by 8%. How much less product do you think you're getting?</div>
+    <div class="q-text">Radius reduced by 10%. How much less product do you think you're getting?</div>
     <div class="predict-row">
       <button class="predict-btn" id="pred-A" onclick="pickPred('A')"><span class="big">📉</span>Less than 8% less</button>
       <button class="predict-btn" id="pred-B" onclick="pickPred('B')"><span class="big">🎯</span>About 8% less</button>
@@ -553,7 +553,7 @@ function s4() {
   return `${progressDots()}
   <div class="step-label">Step 3 · Investigate</div>
   <div class="step-title">What does volume actually depend on for a cylinder?</div>
-  ${pip(`A cylinder is the same circular slice all the way up. So what controls how much it holds — and are all dimensions equal?`)}
+  ${pip(`V = π × r² × h. Not all dimensions are equal here. Which one matters more?`)}
   <div class="question">
     <div class="q-label">🧮 Pick the right answer</div>
     <div class="q-text">Volume of a cylinder = π × r² × h. What does this tell you about how r and h affect volume?</div>
@@ -565,43 +565,38 @@ function s4() {
     </div>
   </div>
   <div class="feedback" id="fb-c4">
-    ✓ Yes. V = π × r² × h. <strong>Radius is squared</strong> — it controls the width and depth of every circular slice simultaneously. Height only controls one direction. Same % change, very different impact.
+    Radius is squared in V = πr²h — it shrinks the circle in two directions at once. Height only goes one way.
   </div>
   <div class="feedback wrong-fb" id="fb-c4-wrong">
-    Look at the formula: V = π × r² × h. The r is squared. That means a change in r hits volume from two directions at once — width AND depth of every slice.
+    V = πr²h. The r is squared — one radius cut hits width AND depth simultaneously.
   </div>
   <div class="nav-row"><button class="btn" id="btn-c4" onclick="next()" disabled>Next →</button></div>`;
 }
 
 // ═══════════════════════════════════
-// SECTION 5 — TWO SLIDERS
+// SECTION 5 — RADIUS SLIDER + FORMULA
 // ═══════════════════════════════════
 function s5() {
   return `${progressDots()}
   <div class="step-label">Step 4 · Explore</div>
-  <div class="step-title">Move the sliders. See what happens to volume.</div>
-  ${pip(`Try decreasing radius and height by the same amount. Which one changes the volume more — and by how much?`)}
+  <div class="step-title">Shrink the radius. Watch what happens.</div>
+  ${pip(`Drag the slider. Notice the volume loss is always bigger than the radius cut.`)}
 
   <div class="slider-block">
-    <div class="slider-block-label">Decrease radius by</div>
+    <div class="slider-block-label">Shrink radius by</div>
     <div class="slider-row">
       <span class="slider-label" id="r-label">0%</span>
       <input type="range" min="0" max="40" value="0" id="r-slider" oninput="updateCyl()">
-      <div class="slider-value" id="r-val">r = 5 cm</div>
-    </div>
-  </div>
-
-  <div class="slider-block">
-    <div class="slider-block-label">Decrease height by</div>
-    <div class="slider-row">
-      <span class="slider-label" id="h-label">0%</span>
-      <input type="range" min="0" max="40" value="0" id="h-slider" oninput="updateCyl()">
-      <div class="slider-value" id="h-val">h = 20 cm</div>
+      <div class="slider-value" id="r-val">r = 5.0 cm</div>
     </div>
   </div>
 
   <div class="vis-area">
     <svg id="cyl-svg" viewBox="0 0 300 230" style="width:100%;max-width:300px;height:auto;display:block;margin:0 auto"></svg>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:10px;font-size:12px;font-weight:800;">
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#DFF5EF;border:1px solid #2EB39E;border-radius:2px;display:inline-block"></span> Remaining</span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border:1px dashed #C9BE9F;border-radius:2px;display:inline-block"></span> Original size</span>
+    </div>
   </div>
 
   <div class="vol-display">
@@ -610,75 +605,87 @@ function s5() {
       <div class="vp-val" id="vp-r">5.0 cm</div>
       <div class="vp-sub" id="vp-r-sub">unchanged</div>
     </div>
-    <div class="vol-pill">
-      <div class="vp-label">Height</div>
-      <div class="vp-val" id="vp-h">20.0 cm</div>
-      <div class="vp-sub" id="vp-h-sub">unchanged</div>
-    </div>
     <div class="vol-pill highlight">
       <div class="vp-label">Volume remaining</div>
       <div class="vp-val" id="vp-vol">100%</div>
-      <div class="vp-sub" id="vp-lost">nothing lost yet</div>
+      <div class="vp-sub">of original</div>
+    </div>
+    <div class="vol-pill loss">
+      <div class="vp-label">Volume lost</div>
+      <div class="vp-val" id="vp-lost">0%</div>
+      <div class="vp-sub" id="vp-lost-sub"> </div>
     </div>
   </div>
 
-  <div class="callout" id="cyl-callout" style="margin-top:14px">
-    Move a slider to see the effect on volume.
+  <div class="callout" id="cyl-callout" style="margin-top:14px;display:none"></div>
+
+  <!-- Formula reveal beats -->
+  <div id="r-beat-0" class="callout" style="display:none">
+    <strong>V = π × r² × h</strong><br>
+    <span style="opacity:0.8;font-size:13px">The r is squared. That's the key.</span>
+  </div>
+  <div id="r-beat-1" class="callout" style="display:none">
+    <strong>10% radius cut → r becomes 0.9r</strong><br>
+    <span style="opacity:0.8;font-size:13px">New V = π × (0.9r)² × h = π × 0.81r² × h</span>
+  </div>
+  <div id="r-beat-2" class="callout" style="display:none">
+    <strong>(0.9)² = 0.81 → 81% remaining → <strong style="color:var(--yellow)">19% gone</strong></strong><br>
+    <span style="opacity:0.8;font-size:13px">Not 10%. Squaring the factor amplifies every radius cut — two directions at once.</span>
   </div>
 
-  <div class="nav-row"><button class="btn" onclick="next()">Next →</button></div>`;
+  <div class="nav-row">
+    <button class="btn" id="btn-r-beat" onclick="nextRBeat()" style="display:none">See why →</button>
+    <button class="btn" id="btn-s5" onclick="next()" disabled style="margin-left:10px">Next →</button>
+  </div>`;
 }
 
+let rBeat = 0;
+let cylRevealed = false;
 function updateCyl() {
   const rPct = parseInt(document.getElementById('r-slider').value);
-  const hPct = parseInt(document.getElementById('h-slider').value);
-
   const rFactor = 1 - rPct/100;
-  const hFactor = 1 - hPct/100;
-  const volFactor = rFactor * rFactor * hFactor;
+  const volFactor = rFactor * rFactor; // h unchanged
+  const volPct = (volFactor * 100).toFixed(0);
+  const lostPct = (100 - volFactor*100).toFixed(0);
 
-  const rCm  = (5 * rFactor).toFixed(1);
-  const hCm  = (20 * hFactor).toFixed(1);
-  const volPct = (volFactor * 100).toFixed(1);
-  const lostPct = (100 - volFactor*100).toFixed(1);
-
-  // Labels
-  document.getElementById('r-label').textContent  = rPct + '%';
-  document.getElementById('h-label').textContent  = hPct + '%';
-  document.getElementById('r-val').textContent    = `r = ${rCm} cm`;
-  document.getElementById('h-val').textContent    = `h = ${hCm} cm`;
-  document.getElementById('vp-r').textContent     = rCm + ' cm';
+  document.getElementById('r-label').textContent = rPct + '%';
+  document.getElementById('r-val').textContent = `r = ${(5*rFactor).toFixed(1)} cm`;
+  document.getElementById('vp-r').textContent = (5*rFactor).toFixed(1) + ' cm';
   document.getElementById('vp-r-sub').textContent = rPct > 0 ? `−${rPct}% from 5 cm` : 'unchanged';
-  document.getElementById('vp-h').textContent     = hCm + ' cm';
-  document.getElementById('vp-h-sub').textContent = hPct > 0 ? `−${hPct}% from 20 cm` : 'unchanged';
-  document.getElementById('vp-vol').textContent   = volPct + '%';
-  document.getElementById('vp-lost').textContent  = lostPct > 0 ? `lost ${lostPct}%` : 'nothing lost yet';
+  document.getElementById('vp-vol').textContent = volPct + '%';
+  document.getElementById('vp-lost').textContent = lostPct + '%';
+  document.getElementById('vp-lost-sub').textContent = rPct > 0 ? `from ${rPct}% radius cut` : ' ';
 
-  // Callout insight
-  let msg = 'Move a slider to see the effect on volume.';
-  if (rPct > 0 && hPct === 0) {
-    msg = `Radius cut <strong>${rPct}%</strong> → volume dropped by <strong>${lostPct}%</strong>. Notice it dropped more than ${rPct}%.`;
-  } else if (hPct > 0 && rPct === 0) {
-    msg = `Height cut <strong>${hPct}%</strong> → volume dropped by <strong>${lostPct}%</strong>. Exactly ${hPct}% — honest and linear.`;
-  } else if (rPct > 0 && hPct > 0) {
-    const rOnlyLoss = (100 - Math.pow(rFactor,2)*100).toFixed(1);
-    const hOnlyLoss = (100 - hFactor*100).toFixed(1);
-    msg = `Both changed: radius −${rPct}% would lose ${rOnlyLoss}% alone; height −${hPct}% would lose ${hOnlyLoss}% alone. Combined: <strong>${lostPct}% lost</strong>.`;
+  // Callout
+  const callout = document.getElementById('cyl-callout');
+  if (rPct > 0) {
+    callout.style.display = 'block';
+    callout.innerHTML = `Radius cut <strong>${rPct}%</strong> → volume lost <strong>${lostPct}%</strong>. More than the cut — because r is squared.`;
   }
-  document.getElementById('cyl-callout').innerHTML = msg;
 
-  // Draw SVG — ghost + current cylinder
+  // Draw SVG — ghost + current cylinder (height fixed)
   const origRx=90, origH=180, topY=16, cx=150;
   const newRx = Math.max(8, Math.round(origRx * rFactor));
-  const newH  = Math.max(8, Math.round(origH  * hFactor));
-  const newTopY = topY + (origH - newH); // anchor to bottom
-
-  const fillColor = lostPct > 0 ? '#DFF5EF' : '#F5EDD8';
-  const strokeColor = lostPct > 0 ? '#2EB39E' : '#C9BE9F';
-
   document.getElementById('cyl-svg').innerHTML =
     cylGhost(cx, topY, origRx, origH) +
-    cyl(cx, newTopY, newRx, newH, fillColor, strokeColor, '');
+    cyl(cx, topY, newRx, origH, '#DFF5EF', '#2EB39E', '');
+
+  // Reveal formula beats once user hits 10%
+  if (rPct >= 10 && !cylRevealed) {
+    cylRevealed = true;
+    document.getElementById('r-beat-0').style.display = 'block';
+    document.getElementById('btn-r-beat').style.display = 'block';
+  }
+}
+
+function nextRBeat() {
+  rBeat++;
+  const beatEl = document.getElementById('r-beat-' + rBeat);
+  if (beatEl) beatEl.style.display = 'block';
+  if (rBeat >= 2) {
+    document.getElementById('btn-r-beat').style.display = 'none';
+    document.getElementById('btn-s5').disabled = false;
+  }
 }
 
 // ═══════════════════════════════════
@@ -700,28 +707,25 @@ function s6() {
     </div>
   </div>
   <div class="feedback" id="fb-c6">
-    ✓ Exactly. When you shrink the radius, the circle shrinks in <strong>two directions at once</strong> — width and depth. It's like cutting both the length and width of a rectangle simultaneously. Height cuts one direction only. That's why radius always punches harder.
+    Shrink radius → circle loses width AND depth at once. Height only loses one direction. That's why radius hits harder.
   </div>
   <div class="feedback wrong-fb" id="fb-c6-wrong">
-    Think of the circular base. Radius controls how wide it is left-to-right AND how deep it is front-to-back. Shrink it and you lose volume in both directions.
+    Radius shrinks the circle in two directions — width and depth simultaneously.
   </div>
 
   <div class="practice-box" id="practice-box" style="display:none">
     <div class="practice-label">🏋️ Practice Question</div>
-    <div class="q-text" style="margin-bottom:12px">SnackCo's juice bottle team wants to cut volume by about 15%. Option A: make it <strong>15% shorter</strong>. Option B: make it <strong>8% narrower</strong>. Which option cuts more volume?</div>
+    <div class="q-text" style="margin-bottom:12px">SipCo cuts bottle radius by 20%, height same. Customer says: "20% less drink." Right?</div>
     <div class="options">
-      ${mcqOpt('prac','A','Option A — 15% shorter cuts more volume', false)}
-      ${mcqOpt('prac','B','Option B — 8% narrower cuts more volume', false)}
-      ${mcqOpt('prac','C','They cut almost the same amount', true)}
+      ${mcqOpt('prac','A','Yes — 20% radius cut = 20% less volume', false)}
+      ${mcqOpt('prac','B','No — it\'s 36% less (0.8² = 0.64, so 36% gone)', true)}
+      ${mcqOpt('prac','C','No — it\'s 40% less (two dimensions, so double)', false)}
     </div>
     <div class="feedback" id="fb-prac">
-      ✓ Almost identical! <br>
-      15% shorter → volume = 85% of original → <strong>15% lost</strong>.<br>
-      8% narrower → volume = (0.92)² = 84.6% of original → <strong>15.4% lost</strong>.<br>
-      Same-looking result — very different dimensions changed. A tiny radius cut matched a big height cut.
+      0.8² = 0.64 → 36% gone. Not 20%. Squaring the radius makes every cut hit harder than it looks.
     </div>
     <div class="feedback wrong-fb" id="fb-prac-wrong">
-      Check the maths: 15% height cut → 85% volume. 8% radius cut → (0.92)² = 84.6% volume. They're almost the same — because radius is squared, a small radius change packs as much punch as a large height change.
+      (0.8)² = 0.64 → 36% gone. The squaring does the damage.
     </div>
   </div>
 
@@ -742,22 +746,27 @@ function handleMCQs6(letter, correct) {
   } else {
     el.classList.add('wrong');
     document.getElementById('fb-c6-wrong').classList.add('show');
-    document.getElementById('btn-c6').disabled = false;
+    // re-enable so they can try again
+    document.querySelectorAll(`[id^="opt-c6-"]`).forEach(o => o.disabled = false);
+    el.disabled = true;
   }
 }
 
-// enable next after practice attempt
+// enable next after correct practice
 function handlePrac(letter, correct) {
   document.querySelectorAll(`[id^="opt-prac-"]`).forEach(o => o.disabled = true);
   const el = document.getElementById(`opt-prac-${letter}`);
   if (correct) {
     el.classList.add('correct');
     document.getElementById('fb-prac').classList.add('show');
+    document.getElementById('btn-c6').disabled = false;
   } else {
     el.classList.add('wrong');
     document.getElementById('fb-prac-wrong').classList.add('show');
+    // re-enable so they can try again
+    document.querySelectorAll(`[id^="opt-prac-"]`).forEach(o => o.disabled = false);
+    el.disabled = true;
   }
-  document.getElementById('btn-c6').disabled = false;
 }
 
 // ═══════════════════════════════════
@@ -779,10 +788,10 @@ function s7() {
     </div>
   </div>
   <div class="feedback" id="fb-c7">
-    ✓ <strong>The Hidden Lever.</strong> Height is visible — it's what you scan on a shelf. Radius is invisible — it's what your volume bleeds from. A small twist nobody measures, worth millions in saved product across every store in the country.
+    Height is what you scan on a shelf. Radius is what bleeds the volume. Nobody measures it.
   </div>
   <div class="feedback wrong-fb" id="fb-c7-wrong">
-    The key is which dimension is truly hidden. Customers look at height. Radius is the lever they never check.
+    Customers look at height. Radius is the lever they never check.
   </div>
 
   <div id="tool-reveal" style="display:none">
@@ -791,7 +800,7 @@ function s7() {
       <span class="tool-icon">🎚</span>
       <div class="tool-name">The Hidden Lever</div>
       <div class="tool-desc">
-        For a cylinder, V = π × r² × h. Radius is squared — a small radius cut bleeds far more volume than the same cut in height. Height is what customers see. Radius is what companies quietly twist.
+        V = πr²h. Radius is squared — a small cut bleeds twice as hard. Height is visible. Radius is the lever nobody checks.
       </div>
     </div>
     <div class="bridge">
@@ -799,7 +808,7 @@ function s7() {
       The last one looks exactly the same on the outside.
     </div>
     <div class="nav-row" style="margin-top:20px">
-      <button class="btn" onclick="window.location.href='hollow-illusion.html'">Challenge 3: The Hollow Illusion →</button>
+      <button class="btn" onclick="window.location.href='base-squeeze.html'">Challenge 2: The Base Squeeze →</button>
     </div>
   </div>
 
@@ -822,7 +831,9 @@ function handleMCQc7(letter, correct) {
   } else {
     el.classList.add('wrong');
     document.getElementById('fb-c7-wrong').classList.add('show');
-    document.getElementById('btn-c7').disabled = false;
+    // re-enable so they can try again
+    document.querySelectorAll(`[id^="opt-c7-"]`).forEach(o => o.disabled = false);
+    el.disabled = true;
   }
 }
 
@@ -832,6 +843,8 @@ function handleMCQc7(letter, correct) {
 const RENDERERS = [s0,s1,s2,s3,s4,s5,s6,s7];
 
 function render() {
+  rBeat = 0;
+  cylRevealed = false;
   renderSidebar();
   document.getElementById('frame-content').innerHTML = RENDERERS[current]();
 
@@ -847,7 +860,7 @@ function render() {
     });
     ['A','B','C'].forEach(l => {
       const o = document.getElementById(`opt-prac-${l}`);
-      if (o) o.onclick = () => handlePrac(l, l==='C');
+      if (o) o.onclick = () => handlePrac(l, l==='B');
     });
   }
   if (current === 7) {
