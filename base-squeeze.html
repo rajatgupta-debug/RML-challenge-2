@@ -234,15 +234,17 @@ function handleMCQ(id, letter, correct) {
 // ═══════════════════════════════════
 function renderSidebar() {
   const SERIES = [
+    {icon:'◉', title:'The Brief', file:'hook.html'},
     {num:1, title:'The Base Squeeze', current:true},
     {num:2, title:'The Shrinkflation Scam', file:'shrinkflation-scam.html'},
     {num:3, title:'The Hollow Illusion', file:'hollow-illusion.html'},
+    {icon:'★', title:'The Verdict', file:'closure.html'},
   ];
   document.getElementById('sidebar-nav').innerHTML = SERIES.map(c => {
     const cls = c.current ? 'current' : c.locked ? 'locked' : '';
     const click = c.current || c.locked ? '' : `onclick="window.location.href='${c.file}'"`;
     return `<div class="nav-item ${cls}" ${click}>
-      <div class="nav-num">${c.num}</div><div>${c.title}</div>
+      <div class="nav-num">${c.num || c.icon}</div><div>${c.title}</div>
     </div>`;
   }).join('');
   document.getElementById('step-indicator').textContent = `Section ${current+1} of ${SECTIONS.length}`;
@@ -728,10 +730,9 @@ function s6() {
     <div class="tool-name">The Base Squeeze</div>
     <div class="tool-desc">When a company shrinks two base dimensions instead of one, the cuts multiply — not add. Two small cuts, one surprisingly large loss. And the base is always the hiding spot — because nobody measures the length of their chocolate bar before eating it.</div>
     <div class="bridge">
-      <strong>Now here's what makes Challenge 2 different.</strong><br><br>
-      ChocoBar has a rectangular base. You can shrink length and width separately — two distinct moves.<br><br>
-      What if the base is a circle? There's no length or width to shrink separately. Just a radius. Shrink the radius and you shrink the circle in every direction at once — both base dimensions in one move.<br><br>
-      Same trick. Rounder shape. And the volume loss from an 8% radius cut? <strong>Exactly 15.4%.</strong> For exactly the same reason.
+      You've seen what happens to a rectangle.<br><br>
+      Next: a shape with no corners, no edges. A completely different kind of base.<br><br>
+      Same question — different geometry.
     </div>
   </div>
 

@@ -278,15 +278,17 @@ function tagCorrect(id, correctLetter) {
 // ═══════════════════════════════════
 function renderSidebar() {
   const SERIES = [
+    {icon:'◉', title:'The Brief', file:'hook.html'},
     {num:1, title:'The Base Squeeze', file:'base-squeeze.html'},
     {num:2, title:'The Shrinkflation Scam', current:true},
     {num:3, title:'The Hollow Illusion', file:'hollow-illusion.html'},
+    {icon:'★', title:'The Verdict', file:'closure.html'},
   ];
   document.getElementById('sidebar-nav').innerHTML = SERIES.map(c => {
     const cls = c.current ? 'current' : c.locked ? 'locked' : '';
     const click = c.current ? '' : c.locked ? '' : `onclick="window.location.href='${c.file}'"`;
     return `<div class="nav-item ${cls}" ${click}>
-      <div class="nav-num">${c.num}</div><div>${c.title}</div>
+      <div class="nav-num">${c.num || c.icon}</div><div>${c.title}</div>
     </div>`;
   }).join('');
   document.getElementById('step-indicator').textContent = `Section ${current+1} of ${SECTIONS.length}`;
@@ -793,8 +795,8 @@ function s7() {
       </div>
     </div>
     <div class="bridge">
-      <strong>SnackCo used an honest shape and changed a hidden dimension.</strong><br>
-      But what if a company doesn't touch the dimensions at all — and uses the <em>shape itself</em> to deceive you? That's Challenge 3: The Hollow Illusion.
+      A bar. A can. Both changed in ways you could measure if you looked closely.<br><br>
+      The last one looks exactly the same on the outside.
     </div>
     <div class="nav-row" style="margin-top:20px">
       <button class="btn" onclick="window.location.href='hollow-illusion.html'">Challenge 3: The Hollow Illusion →</button>

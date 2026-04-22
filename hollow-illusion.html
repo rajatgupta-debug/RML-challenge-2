@@ -244,15 +244,17 @@ function handleMCQ(id, letter, correct) {
 // ═══════════════════════════════════
 function renderSidebar() {
   const SERIES = [
+    {icon:'◉', title:'The Brief', file:'hook.html'},
     {num:1, title:'The Base Squeeze', file:'base-squeeze.html'},
     {num:2, title:'The Shrinkflation Scam', file:'shrinkflation-scam.html'},
     {num:3, title:'The Hollow Illusion', current:true},
+    {icon:'★', title:'The Verdict', file:'closure.html'},
   ];
   document.getElementById('sidebar-nav').innerHTML = SERIES.map(c => {
     const cls = c.current ? 'current' : '';
     const click = c.current ? '' : `onclick="window.location.href='${c.file}'"`;
     return `<div class="nav-item ${cls}" ${click}>
-      <div class="nav-num">${c.num}</div><div>${c.title}</div>
+      <div class="nav-num">${c.num || c.icon}</div><div>${c.title}</div>
     </div>`;
   }).join('');
   document.getElementById('step-indicator').textContent = `Section ${current+1} of ${SECTIONS.length}`;
@@ -811,7 +813,7 @@ function wireS6() {
 function s7() {
   return `${progressDots()}
   <div class="step-label">Series Complete</div>
-  <div class="step-title">You've cracked all three tricks.</div>
+  <div class="step-title">You've cracked all three.</div>
 
   ${pip(`The glass looked 80% full. It was 51.2% full. The gap that looked like a sliver held nearly half the drink. That's not a flaw in your perception — it's geometry.`)}
 
@@ -822,35 +824,8 @@ function s7() {
     <div class="tool-desc">In a cone, volume grows as the cube of the height fraction. Fill to 80% of the height → only 51.2% of the volume. The top of the cone holds a disproportionate share — which means what looks almost full can be mathematically half empty.</div>
   </div>
 
-  <div class="series-complete">
-    <div class="sc-label">The Volume Con · Complete</div>
-    <div class="sc-title">Three shapes. Three tricks. One pattern.</div>
-    <div class="sc-tools">
-      <div class="sc-tool">
-        <div class="sc-tool-icon">📐</div>
-        <div>
-          <div class="sc-tool-name">The Base Squeeze</div>
-          <div class="sc-tool-desc">Two base dimensions cut together → cuts multiply, not add. The base is where the loss hides — because nobody measures the length of their chocolate bar.</div>
-        </div>
-      </div>
-      <div class="sc-tool">
-        <div class="sc-tool-icon">🔵</div>
-        <div>
-          <div class="sc-tool-name">The Hidden Lever</div>
-          <div class="sc-tool-desc">Radius is squared in the volume formula. A small radius cut hits harder than it looks — because it shrinks the circle in every direction at once.</div>
-        </div>
-      </div>
-      <div class="sc-tool">
-        <div class="sc-tool-icon">🔺</div>
-        <div>
-          <div class="sc-tool-name">The Hollow Illusion</div>
-          <div class="sc-tool-desc">Volume grows as height cubed in a cone. A nearly full glass can be mathematically half empty — because the top holds everything.</div>
-        </div>
-      </div>
-    </div>
-    <div class="sc-pattern">
-      The volume is always hiding in a dimension you weren't watching.
-    </div>
+  <div class="nav-row">
+    <button class="btn" onclick="window.location.href='closure.html'">The Verdict →</button>
   </div>`;
 }
 

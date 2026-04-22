@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Brief — Volume Con · RML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#FBF5E8; --bg-2:#F5EDD8; --card:#FFFFFF;
+  --border:#E8DFC8; --border-strong:#C9BE9F;
+  --shadow:0 6px 24px rgba(60,45,30,0.08);
+  --text:#2B2320; --text-2:#5E544D; --text-3:#99908A;
+  --mint:#2EB39E; --mint-bg:#DFF5EF; --mint-ink:#1A6A5C;
+  --orange:#F99B4E; --orange-bg:#FDECDB;
+  --yellow:#F4C430;
+  --purple:#8E6FD8; --purple-bg:#EFE8FC;
+  --navy:#2B3861;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-weight:600;line-height:1.4;}
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.topbar-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;}
+.logo{background:var(--orange);color:white;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.topbar-meta{font-size:13px;color:var(--text-3);font-weight:700;}
+.layout{display:grid;grid-template-columns:260px 1fr;max-width:1200px;margin:0 auto;min-height:calc(100vh - 62px);}
+.sidebar{padding:24px 14px 40px;border-right:1px solid var(--border);background:var(--bg);}
+.sidebar-series-label{font-size:10px;letter-spacing:2px;color:var(--text-3);font-weight:900;text-transform:uppercase;padding:0 12px;margin-bottom:4px;}
+.sidebar-challenge-name{font-size:13px;font-weight:900;color:var(--text);padding:0 12px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:700;color:var(--text-2);transition:all .15s;margin-bottom:3px;border:2px solid transparent;}
+.nav-item:hover:not(.current){background:var(--bg-2);}
+.nav-item.current{background:var(--orange-bg);color:var(--text);border-color:var(--orange);}
+.nav-num{width:26px;height:26px;border-radius:8px;background:var(--border);color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;}
+.nav-item.current .nav-num{background:var(--orange);color:white;}
+.main{padding:32px 40px 80px;min-width:0;}
+.frame{background:var(--card);border-radius:20px;padding:28px 32px;box-shadow:var(--shadow);border:1px solid var(--border);max-width:760px;margin:0 auto;}
+.step-label{font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:6px;}
+.step-title{font-size:22px;font-weight:900;color:var(--text);margin-bottom:20px;line-height:1.25;letter-spacing:-0.3px;}
+.mascot-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:24px;}
+.mascot{flex-shrink:0;width:62px;height:62px;}
+.bubble{flex:1;background:var(--purple-bg);border:2px solid var(--purple);border-radius:16px;padding:13px 17px;font-size:14px;font-weight:700;line-height:1.55;position:relative;}
+.bubble::before{content:"";position:absolute;left:-10px;top:16px;border:10px solid transparent;border-right-color:var(--purple);border-left:0;}
+.bubble::after{content:"";position:absolute;left:-7px;top:18px;border:8px solid transparent;border-right-color:var(--purple-bg);border-left:0;}
+.bubble .name{font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--purple);margin-bottom:4px;}
+.products-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:24px 0;}
+.product-card{background:var(--bg-2);border:2px solid var(--border);border-radius:16px;padding:20px 14px;text-align:center;}
+.product-icon{font-size:36px;margin-bottom:10px;}
+.product-num{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--text-3);text-transform:uppercase;margin-bottom:4px;}
+.product-name{font-size:13px;font-weight:800;color:var(--text-2);}
+.nav-row{display:flex;justify-content:flex-end;margin-top:28px;}
+.btn{background:var(--orange);color:white;border:none;border-radius:12px;padding:13px 26px;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit;transition:all .15s;}
+.btn:hover{background:#e8893a;transform:translateY(-1px);}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="pip">
+      <ellipse cx="50" cy="28" rx="26" ry="9" fill="#F99B4E"/>
+      <rect x="24" y="28" width="52" height="38" fill="#F99B4E"/>
+      <ellipse cx="50" cy="66" rx="26" ry="9" fill="#e8893a"/>
+      <circle cx="41" cy="46" r="6" fill="white"/>
+      <circle cx="59" cy="46" r="6" fill="white"/>
+      <circle cx="42" cy="47" r="3.5" fill="#2B2320"/>
+      <circle cx="60" cy="47" r="3.5" fill="#2B2320"/>
+      <circle cx="43" cy="46" r="1.2" fill="white"/>
+      <circle cx="61" cy="46" r="1.2" fill="white"/>
+      <path d="M 43 57 Q 50 63 57 57" stroke="#2B2320" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <rect x="28" y="10" width="44" height="20" rx="5" fill="#2B3861"/>
+      <rect x="18" y="26" width="64" height="6" rx="3" fill="#2B3861"/>
+      <circle cx="76" cy="70" r="10" fill="none" stroke="#2EB39E" stroke-width="3"/>
+      <line x1="83" y1="77" x2="90" y2="84" stroke="#2EB39E" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="logo">📦</div>
+    <span>Volume Con</span>
+    <span style="color:var(--border-strong);margin:0 6px">·</span>
+    <span style="color:var(--text-3);font-size:14px;font-weight:700">RML Challenge</span>
+  </div>
+  <div class="topbar-meta">The Volume Con · The Brief</div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-series-label">The Volume Con</div>
+    <div class="sidebar-challenge-name">Challenge Series · 3 parts</div>
+    <nav id="sidebar-nav"></nav>
+  </aside>
+  <main class="main">
+    <div class="frame">
+      <div class="step-label">The Volume Con</div>
+      <div class="step-title">Three products. Three shapes. One pattern.</div>
+
+      <div class="mascot-row">
+        <svg class="mascot" viewBox="0 0 100 100"><use href="#pip"/></svg>
+        <div class="bubble">
+          <div class="name">Pip</div>
+          Products get redesigned all the time. New shape, new look — same price.<br><br>
+          Sometimes there's a little less inside than before. Not always intentional. But the geometry is always the same.<br><br>
+          Three products. Three shapes. One pattern hidden in plain sight.
+        </div>
+      </div>
+
+      <div class="products-row">
+        <div class="product-card">
+          <div class="product-icon">🍫</div>
+          <div class="product-num">Challenge 1</div>
+          <div class="product-name">The chocolate bar</div>
+        </div>
+        <div class="product-card">
+          <div class="product-icon">🥫</div>
+          <div class="product-num">Challenge 2</div>
+          <div class="product-name">The crisps can</div>
+        </div>
+        <div class="product-card">
+          <div class="product-icon">🥤</div>
+          <div class="product-num">Challenge 3</div>
+          <div class="product-name">The conical cup</div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn" onclick="window.location.href='base-squeeze.html'">Start investigating →</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const SERIES = [
+  {icon:'◉', title:'The Brief', current:true},
+  {num:1, title:'The Base Squeeze', file:'base-squeeze.html'},
+  {num:2, title:'The Shrinkflation Scam', file:'shrinkflation-scam.html'},
+  {num:3, title:'The Hollow Illusion', file:'hollow-illusion.html'},
+  {icon:'★', title:'The Verdict', file:'closure.html'},
+];
+document.getElementById('sidebar-nav').innerHTML = SERIES.map(c => {
+  const cls = c.current ? 'current' : '';
+  const click = c.current ? '' : `onclick="window.location.href='${c.file}'"`;
+  return `<div class="nav-item ${cls}" ${click}>
+    <div class="nav-num">${c.num || c.icon}</div><div>${c.title}</div>
+  </div>`;
+}).join('');
+</script>
+</body>
+</html>
