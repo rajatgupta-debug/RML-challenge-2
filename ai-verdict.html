@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Verdict — Decoding AI · RML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#F5F4FF; --bg-2:#ECEAFF; --card:#FFFFFF;
+  --border:#DDD9FF; --border-strong:#B8B0FF;
+  --shadow:0 6px 24px rgba(30,20,100,0.08);
+  --text:#1E1B4B; --text-2:#4B45A0; --text-3:#8B87C8;
+  --indigo:#5B6AF8; --indigo-bg:#ECEFFE; --indigo-ink:#2D3A8C;
+  --teal:#14B8A6; --teal-bg:#CCFBF1; --teal-ink:#0F766E;
+  --yellow:#F4C430;
+  --purple:#8E6FD8; --purple-bg:#EFE8FC;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-weight:600;line-height:1.4;}
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.topbar-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;}
+.logo{background:var(--indigo);color:white;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.topbar-meta{font-size:13px;color:var(--text-3);font-weight:700;}
+.layout{display:grid;grid-template-columns:260px 1fr;max-width:1200px;margin:0 auto;min-height:calc(100vh - 62px);}
+.sidebar{padding:24px 14px 40px;border-right:1px solid var(--border);background:var(--bg);}
+.sidebar-series-label{font-size:10px;letter-spacing:2px;color:var(--text-3);font-weight:900;text-transform:uppercase;padding:0 12px;margin-bottom:4px;}
+.sidebar-challenge-name{font-size:13px;font-weight:900;color:var(--text);padding:0 12px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:700;color:var(--text-2);transition:all .15s;margin-bottom:3px;border:2px solid transparent;}
+.nav-item:hover:not(.current){background:var(--bg-2);}
+.nav-item.current{background:var(--indigo-bg);color:var(--text);border-color:var(--indigo);}
+.nav-num{width:26px;height:26px;border-radius:8px;background:var(--border);color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;}
+.nav-item.current .nav-num{background:var(--indigo);color:white;}
+.main{padding:32px 40px 80px;min-width:0;}
+.frame{background:var(--card);border-radius:20px;padding:28px 32px;box-shadow:var(--shadow);border:1px solid var(--border);max-width:760px;margin:0 auto;}
+.step-label{font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--indigo);margin-bottom:6px;}
+.step-title{font-size:22px;font-weight:900;color:var(--text);margin-bottom:20px;line-height:1.25;letter-spacing:-0.3px;}
+.mascot-row{display:flex;gap:14px;align-items:flex-start;margin-top:24px;}
+.mascot{flex-shrink:0;width:62px;height:62px;}
+.bubble{flex:1;background:var(--indigo-bg);border:2px solid var(--indigo);border-radius:16px;padding:13px 17px;font-size:14px;font-weight:700;line-height:1.6;position:relative;}
+.bubble::before{content:"";position:absolute;left:-10px;top:16px;border:10px solid transparent;border-right-color:var(--indigo);border-left:0;}
+.bubble::after{content:"";position:absolute;left:-7px;top:18px;border:8px solid transparent;border-right-color:var(--indigo-bg);border-left:0;}
+.bubble .name{font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--indigo);margin-bottom:4px;}
+.verdict-card{background:linear-gradient(135deg,var(--indigo-ink) 0%,var(--indigo) 100%);border-radius:20px;padding:28px;color:white;margin:20px 0;}
+.vc-label{font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-bottom:12px;}
+.vc-title{font-size:22px;font-weight:900;margin-bottom:20px;}
+.vc-tools{display:flex;flex-direction:column;gap:12px;}
+.vc-tool{background:rgba(255,255,255,0.12);border-radius:14px;padding:14px 18px;display:flex;align-items:flex-start;gap:14px;}
+.vc-tool-icon{font-size:28px;flex-shrink:0;}
+.vc-tool-name{font-size:15px;font-weight:900;margin-bottom:3px;}
+.vc-tool-desc{font-size:13px;opacity:.85;line-height:1.5;font-weight:600;}
+.math-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:13px;}
+.math-table th{background:var(--indigo-bg);color:var(--indigo-ink);padding:10px 14px;text-align:left;font-weight:900;font-size:11px;letter-spacing:0.5px;}
+.math-table th:first-child{border-radius:10px 0 0 0;}
+.math-table th:last-child{border-radius:0 10px 0 0;}
+.math-table td{padding:10px 14px;border-bottom:1px solid var(--border);font-weight:700;}
+.math-table tr:last-child td{border-bottom:none;}
+.insight{background:var(--indigo-bg);border-left:4px solid var(--indigo);border-radius:0 12px 12px 0;padding:16px 18px;margin:16px 0;font-size:14px;line-height:1.6;}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="bit">
+      <line x1="50" y1="6" x2="50" y2="18" stroke="#4A59E8" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="50" cy="5" r="5" fill="#F4C430"/>
+      <rect x="24" y="16" width="52" height="34" rx="10" fill="#5B6AF8"/>
+      <rect x="31" y="23" width="12" height="12" rx="3" fill="white"/>
+      <rect x="57" y="23" width="12" height="12" rx="3" fill="white"/>
+      <rect x="34" y="26" width="6" height="6" rx="1" fill="#1E1B4B"/>
+      <rect x="60" y="26" width="6" height="6" rx="1" fill="#1E1B4B"/>
+      <rect x="35" y="27" width="2" height="2" fill="white"/>
+      <rect x="61" y="27" width="2" height="2" fill="white"/>
+      <rect x="36" y="39" width="4" height="3" rx="1" fill="rgba(255,255,255,0.7)"/>
+      <rect x="42" y="42" width="4" height="3" rx="1" fill="rgba(255,255,255,0.7)"/>
+      <rect x="48" y="42" width="4" height="3" rx="1" fill="rgba(255,255,255,0.7)"/>
+      <rect x="54" y="39" width="4" height="3" rx="1" fill="rgba(255,255,255,0.7)"/>
+      <rect x="26" y="52" width="48" height="36" rx="10" fill="#4A59E8"/>
+      <rect x="32" y="57" width="36" height="22" rx="5" fill="#1E1B4B"/>
+      <text x="50" y="68" text-anchor="middle" font-family="monospace" font-size="8" fill="#818CF8">1 0 1 0</text>
+      <text x="50" y="76" text-anchor="middle" font-family="monospace" font-size="8" fill="#818CF8">0 1 0 1</text>
+      <rect x="10" y="54" width="14" height="9" rx="4" fill="#4A59E8"/>
+      <rect x="76" y="54" width="14" height="9" rx="4" fill="#4A59E8"/>
+      <rect x="32" y="89" width="14" height="9" rx="4" fill="#4A59E8"/>
+      <rect x="54" y="89" width="14" height="9" rx="4" fill="#4A59E8"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="logo">🤖</div>
+    <span>Decoding AI</span>
+    <span style="color:var(--border-strong);margin:0 6px">·</span>
+    <span style="color:var(--text-3);font-size:14px;font-weight:700">RML Challenge</span>
+  </div>
+  <div class="topbar-meta">Decoding AI · Complete</div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-series-label">Decoding AI</div>
+    <div class="sidebar-challenge-name">Challenge Series · 3 parts</div>
+    <nav id="sidebar-nav"></nav>
+  </aside>
+  <main class="main">
+    <div class="frame">
+      <div class="step-label">Series Complete</div>
+      <div class="step-title">What you now know.</div>
+
+      <div class="verdict-card">
+        <div class="vc-label">Decoding AI · Three Concepts Unlocked</div>
+        <div class="vc-title">Three steps. One kind of math.</div>
+        <div class="vc-tools">
+          <div class="vc-tool">
+            <div class="vc-tool-icon">🔢</div>
+            <div>
+              <div class="vc-tool-name">Word Embeddings</div>
+              <div class="vc-tool-desc">Every word becomes a coordinate in space. Similar words sit close together. The AI uses position, not meaning.</div>
+            </div>
+          </div>
+          <div class="vc-tool">
+            <div class="vc-tool-icon">🎲</div>
+            <div>
+              <div class="vc-tool-name">Softmax</div>
+              <div class="vc-tool-desc">Score ÷ total = probability. The highest probability wins. The AI never understands — it only ever counts.</div>
+            </div>
+          </div>
+          <div class="vc-tool">
+            <div class="vc-tool-icon">⚖️</div>
+            <div>
+              <div class="vc-tool-name">Attention</div>
+              <div class="vc-tool-desc">A weighted average across all words in the sentence. One word changed → weights shift → prediction flips. Same math as a school grade.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <table class="math-table">
+        <tr><th>Challenge</th><th>Operation</th><th>Example</th></tr>
+        <tr><td>1 — Embeddings</td><td>Distance between coordinates</td><td>(45,10) vs (75,15) → gap = 30+5</td></tr>
+        <tr><td>2 — Softmax</td><td>Score ÷ total</td><td>6 ÷ 9 = 67%</td></tr>
+        <tr><td>3 — Attention</td><td>Weighted average</td><td>0.50×90 + 0.30×80 + … = 72.5</td></tr>
+      </table>
+
+      <div class="insight">
+        <strong>The single unifying insight:</strong> Every step divides something by a total to get a proportion. You saw it three times — in three completely different disguises.
+      </div>
+
+      <div class="mascot-row">
+        <svg class="mascot" viewBox="0 0 100 100"><use href="#bit"/></svg>
+        <div class="bubble">
+          <div class="name">BIT</div>
+          Every time you type a word and I finish your sentence —<br><br>
+          Your words became numbers — coordinates in space.<br>
+          The numbers became probabilities — each score divided by the total.<br>
+          The probabilities were weighted by context — a weighted average across every word.<br><br>
+          Multiply. Add. Divide. Repeat — millions of times.<br><br>
+          That's not intelligence. That's arithmetic at scale.<br>
+          Now you know what's actually happening.
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const SERIES = [
+  {icon:'◉', title:'The Brief', file:'ai-hook.html'},
+  {num:1, title:'The Number Behind the Word', file:'ai-ch1-embeddings.html'},
+  {num:2, title:'The Probability Machine', file:'ai-ch2-softmax.html'},
+  {num:3, title:'Not All Words Count Equally', file:'ai-ch3-attention.html'},
+  {icon:'★', title:'The Verdict', current:true},
+];
+document.getElementById('sidebar-nav').innerHTML = SERIES.map(c => {
+  const cls = c.current ? 'current' : '';
+  const click = c.current ? '' : `onclick="window.location.href='${c.file}'"`;
+  return `<div class="nav-item ${cls}" ${click}><div class="nav-num">${c.num||c.icon}</div><div>${c.title}</div></div>`;
+}).join('');
+</script>
+</body>
+</html>
