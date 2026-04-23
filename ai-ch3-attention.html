@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge 3 — Decoding AI · RML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#F5F4FF; --bg-2:#ECEAFF; --card:#FFFFFF;
+  --border:#DDD9FF; --border-strong:#B8B0FF;
+  --shadow:0 6px 24px rgba(30,20,100,0.08);
+  --text:#1E1B4B; --text-2:#4B45A0; --text-3:#8B87C8;
+  --indigo:#5B6AF8; --indigo-bg:#ECEFFE; --indigo-ink:#2D3A8C;
+  --teal:#14B8A6; --teal-bg:#CCFBF1; --teal-ink:#0F766E;
+  --yellow:#F4C430; --orange:#F97316;
+  --purple:#8E6FD8; --purple-bg:#EFE8FC;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-weight:600;line-height:1.4;}
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.topbar-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;}
+.logo{background:var(--indigo);color:white;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.topbar-right{display:flex;align-items:center;gap:16px;}
+.topbar-meta{font-size:13px;color:var(--text-3);font-weight:700;}
+.step-indicator{font-size:12px;color:var(--text-3);font-weight:700;background:var(--bg-2);padding:5px 12px;border-radius:20px;}
+.layout{display:grid;grid-template-columns:260px 1fr;max-width:1200px;margin:0 auto;min-height:calc(100vh - 62px);}
+.sidebar{padding:24px 14px 40px;border-right:1px solid var(--border);background:var(--bg);}
+.sidebar-series-label{font-size:10px;letter-spacing:2px;color:var(--text-3);font-weight:900;text-transform:uppercase;padding:0 12px;margin-bottom:4px;}
+.sidebar-challenge-name{font-size:13px;font-weight:900;color:var(--text);padding:0 12px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:700;color:var(--text-2);transition:all .15s;margin-bottom:3px;border:2px solid transparent;}
+.nav-item:hover:not(.current){background:var(--bg-2);}
+.nav-item.current{background:var(--indigo-bg);color:var(--text);border-color:var(--indigo);}
+.nav-num{width:26px;height:26px;border-radius:8px;background:var(--border);color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;}
+.nav-item.current .nav-num{background:var(--indigo);color:white;}
+.main{padding:32px 40px 80px;min-width:0;}
+.frame{background:var(--card);border-radius:20px;padding:28px 32px;box-shadow:var(--shadow);border:1px solid var(--border);max-width:760px;margin:0 auto;}
+.progress-dots{display:flex;gap:7px;margin-bottom:22px;}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--border);}
+.dot.active{background:var(--indigo);}
+.dot.done{background:var(--teal);}
+.step-label{font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--indigo);margin-bottom:6px;}
+.step-title{font-size:22px;font-weight:900;color:var(--text);margin-bottom:18px;line-height:1.25;letter-spacing:-0.3px;}
+.mascot-row{display:flex;gap:14px;align-items:flex-start;margin:18px 0;}
+.mascot{flex-shrink:0;width:56px;height:56px;}
+.bubble{flex:1;background:var(--indigo-bg);border:2px solid var(--indigo);border-radius:16px;padding:12px 16px;font-size:13px;font-weight:700;line-height:1.55;position:relative;}
+.bubble::before{content:"";position:absolute;left:-10px;top:14px;border:10px solid transparent;border-right-color:var(--indigo);border-left:0;}
+.bubble::after{content:"";position:absolute;left:-7px;top:16px;border:8px solid transparent;border-right-color:var(--indigo-bg);border-left:0;}
+.bubble .name{font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--indigo);margin-bottom:3px;}
+.callout{background:var(--bg-2);border:2px solid var(--border);border-radius:14px;padding:14px 18px;font-size:14px;margin:12px 0;line-height:1.6;}
+.callout.teal{background:var(--teal-bg);border-color:var(--teal);color:var(--teal-ink);}
+.callout.yellow{background:#FEFCE8;border-color:#CA8A04;color:#713F12;}
+.callout.river{background:#EFF6FF;border-color:#3B82F6;color:#1E3A8A;}
+.callout.market{background:#FFF7ED;border-color:#F97316;color:#7C2D12;}
+.sentence-box{background:var(--indigo-bg);border:2px solid var(--indigo);border-radius:14px;padding:16px 20px;font-size:16px;font-weight:800;text-align:center;margin:16px 0;color:var(--indigo-ink);}
+.sentence-box .blank{background:var(--indigo);color:white;padding:2px 10px;border-radius:6px;display:inline-block;}
+.sentence-box.river{background:#EFF6FF;border-color:#3B82F6;color:#1E3A8A;}
+.sentence-box.market{background:#FFF7ED;border-color:#F97316;color:#7C2D12;}
+.attn-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;}
+.attn-table th{background:var(--indigo);color:white;padding:9px 12px;text-align:left;font-weight:900;font-size:11px;letter-spacing:0.5px;}
+.attn-table th:first-child{border-radius:10px 0 0 0;}
+.attn-table th:last-child{border-radius:0 10px 0 0;}
+.attn-table td{padding:9px 12px;border-bottom:1px solid var(--border);font-weight:700;font-size:13px;}
+.attn-table tr:last-child td{border-bottom:none;font-weight:900;background:var(--bg-2);}
+.attn-table .key-word{color:var(--indigo-ink);font-weight:900;}
+.attn-table .high-weight{color:var(--teal-ink);font-weight:900;}
+.grade-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+.grade-table th{background:var(--purple-bg);color:var(--text);padding:10px 14px;text-align:left;font-weight:900;font-size:12px;letter-spacing:0.5px;}
+.grade-table th:first-child{border-radius:10px 0 0 0;}
+.grade-table th:last-child{border-radius:0 10px 0 0;}
+.grade-table td{padding:10px 14px;border-bottom:1px solid var(--border);font-weight:700;}
+.grade-table tr:last-child td{border-bottom:none;font-weight:900;background:var(--bg-2);}
+.compare-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+.compare-card{border-radius:14px;padding:16px;border:2px solid;}
+.compare-card.river-card{background:#EFF6FF;border-color:#3B82F6;}
+.compare-card.market-card{background:#FFF7ED;border-color:#F97316;}
+.compare-card .cc-label{font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;}
+.compare-card.river-card .cc-label{color:#1D4ED8;}
+.compare-card.market-card .cc-label{color:#EA580C;}
+.compare-card .cc-sent{font-size:13px;font-weight:800;margin-bottom:8px;color:var(--text);}
+.compare-card .cc-avg{font-size:22px;font-weight:900;margin-bottom:4px;}
+.compare-card.river-card .cc-avg{color:#1D4ED8;}
+.compare-card.market-card .cc-avg{color:#EA580C;}
+.compare-card .cc-pred{font-size:13px;font-weight:800;color:var(--text-2);}
+.question{margin:18px 0;}
+.q-label{font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--indigo);margin-bottom:8px;}
+.q-text{font-size:15px;font-weight:700;color:var(--text);margin-bottom:14px;line-height:1.5;}
+.options{display:flex;flex-direction:column;gap:8px;}
+.opt{border:2px solid var(--border);border-radius:12px;padding:12px 16px;cursor:pointer;font-size:14px;font-weight:700;color:var(--text-2);transition:all .15s;background:var(--card);}
+.opt:hover{border-color:var(--indigo);background:var(--indigo-bg);}
+.opt.correct{border-color:var(--teal);background:var(--teal-bg);color:var(--teal-ink);cursor:default;}
+.opt.wrong{border-color:#EF4444;background:#FEE2E2;color:#991B1B;cursor:default;opacity:0.6;}
+.feedback{display:none;margin-top:12px;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:700;line-height:1.5;}
+.feedback.show{display:block;}
+.feedback.ok{background:var(--teal-bg);border:2px solid var(--teal);color:var(--teal-ink);}
+.feedback.bad{background:#FEE2E2;border:2px solid #EF4444;color:#991B1B;}
+.nav-row{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;}
+.btn{background:var(--indigo);color:white;border:none;border-radius:12px;padding:12px 24px;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit;transition:all .15s;}
+.btn:hover:not(:disabled){background:#4A59E8;transform:translateY(-1px);}
+.btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
+.btn.secondary{background:var(--bg-2);color:var(--text-2);border:2px solid var(--border);}
+.tool-unlock{background:linear-gradient(135deg,var(--indigo-ink) 0%,var(--indigo) 100%);border-radius:20px;padding:26px;color:white;margin:18px 0;}
+.tool-badge{font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;opacity:0.7;display:block;margin-bottom:10px;}
+.tool-icon{font-size:40px;display:block;margin-bottom:10px;}
+.tool-name{font-size:20px;font-weight:900;margin-bottom:8px;}
+.tool-desc{font-size:14px;opacity:0.85;line-height:1.6;font-weight:600;}
+.bridge{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.2);font-size:14px;opacity:0.8;line-height:1.7;font-weight:600;}
+.gap-reveal{display:none;margin-top:10px;}
+.gap-reveal.show{display:block;}
+.weight-chip{display:inline-block;background:var(--indigo);color:white;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:900;margin:1px;}
+.weight-chip.big{background:#DC2626;}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="bit">
+      <line x1="50" y1="6" x2="50" y2="18" stroke="#4A59E8" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="50" cy="5" r="5" fill="#F4C430"/>
+      <rect x="24" y="16" width="52" height="34" rx="10" fill="#5B6AF8"/>
+      <rect x="31" y="23" width="12" height="12" rx="3" fill="white"/>
+      <rect x="57" y="23" width="12" height="12" rx="3" fill="white"/>
+      <rect x="34" y="26" width="6" height="6" rx="1" fill="#1E1B4B"/>
+      <rect x="60" y="26" width="6" height="6" rx="1" fill="#1E1B4B"/>
+      <rect x="35" y="27" width="2" height="2" fill="white"/>
+      <rect x="61" y="27" width="2" height="2" fill="white"/>
+      <rect x="36" y="39" width="4" height="3" rx="1" fill="rgba(255,255,255,0.7)"/>
+      <rect x="42" y="42" width="4" height="3" rx="1" fill="rgba(255,255,255,0.7)"/>
+      <rect x="48" y="42" width="4" height="3" rx="1" fill="rgba(255,255,255,0.7)"/>
+      <rect x="54" y="39" width="4" height="3" rx="1" fill="rgba(255,255,255,0.7)"/>
+      <rect x="26" y="52" width="48" height="36" rx="10" fill="#4A59E8"/>
+      <rect x="32" y="57" width="36" height="22" rx="5" fill="#1E1B4B"/>
+      <text x="50" y="68" text-anchor="middle" font-family="monospace" font-size="8" fill="#818CF8">1 0 1 0</text>
+      <text x="50" y="76" text-anchor="middle" font-family="monospace" font-size="8" fill="#818CF8">0 1 0 1</text>
+      <rect x="10" y="54" width="14" height="9" rx="4" fill="#4A59E8"/>
+      <rect x="76" y="54" width="14" height="9" rx="4" fill="#4A59E8"/>
+      <rect x="32" y="89" width="14" height="9" rx="4" fill="#4A59E8"/>
+      <rect x="54" y="89" width="14" height="9" rx="4" fill="#4A59E8"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="logo">🤖</div>
+    <span>Decoding AI</span>
+    <span style="color:var(--border-strong);margin:0 6px">·</span>
+    <span style="color:var(--text-3);font-size:14px;font-weight:700">RML Challenge</span>
+  </div>
+  <div class="topbar-right">
+    <span class="step-indicator" id="step-indicator">Section 1 of 7</span>
+    <span class="topbar-meta">Challenge 3 of 3</span>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-series-label">Decoding AI</div>
+    <div class="sidebar-challenge-name">Challenge 3 · Not All Words Count Equally</div>
+    <nav id="sidebar-nav"></nav>
+  </aside>
+  <main class="main">
+    <div class="frame" id="frame"></div>
+  </main>
+</div>
+
+<script>
+const SERIES = [
+  {icon:'◉', title:'The Brief', file:'ai-hook.html'},
+  {num:1, title:'The Number Behind the Word', file:'ai-ch1-embeddings.html'},
+  {num:2, title:'The Probability Machine', file:'ai-ch2-softmax.html'},
+  {num:3, title:'Not All Words Count Equally', current:true},
+  {icon:'★', title:'The Verdict', file:'ai-verdict.html'},
+];
+document.getElementById('sidebar-nav').innerHTML = SERIES.map(c => {
+  const cls = c.current ? 'current' : '';
+  const click = c.current ? '' : `onclick="window.location.href='${c.file}'"`;
+  return `<div class="nav-item ${cls}" ${click}><div class="nav-num">${c.num||c.icon}</div><div>${c.title}</div></div>`;
+}).join('');
+
+let current = 0;
+const SECTIONS = [s0, s1, s2, s3, s3b, s4, s4b, s5, s6, s6b];
+
+function progressDots() {
+  return `<div class="progress-dots">${SECTIONS.map((_,i) =>
+    `<div class="dot ${i<current?'done':i===current?'active':''}"></div>`
+  ).join('')}</div>`;
+}
+
+function bit(text) {
+  return `<div class="mascot-row">
+    <svg class="mascot" viewBox="0 0 100 100"><use href="#bit"/></svg>
+    <div class="bubble"><div class="name">BIT</div>${text}</div>
+  </div>`;
+}
+
+function mcqOpt(group, letter, text, correct) {
+  return `<div class="opt" id="opt-${group}-${letter}" onclick="handleMCQ('${group}','${letter}',${correct})">${letter}. ${text}</div>`;
+}
+
+function handleMCQ(group, letter, isCorrect) {
+  const all = document.querySelectorAll(`.opt[id^="opt-${group}-"]`);
+  if (isCorrect) {
+    all.forEach(el => { el.onclick = null; });
+    document.getElementById(`opt-${group}-${letter}`).classList.add('correct');
+    const fb = document.getElementById(`fb-${group}`);
+    if (fb) fb.classList.add('show');
+    const gr = document.getElementById(`gap-reveal-${group}`);
+    if (gr) gr.classList.add('show');
+    const btn = document.getElementById(`btn-${group}`);
+    if (btn) btn.disabled = false;
+  } else {
+    document.getElementById(`opt-${group}-${letter}`).classList.add('wrong');
+    document.getElementById(`opt-${group}-${letter}`).onclick = null;
+    const fb = document.getElementById(`fb-${group}-wrong`);
+    if (fb) { fb.classList.add('show'); setTimeout(() => fb.classList.remove('show'), 2000); }
+  }
+}
+
+function next() { current++; render(); }
+
+function render() {
+  document.getElementById('frame').innerHTML = SECTIONS[current]();
+  document.getElementById('step-indicator').textContent = `Section ${current+1} of ${SECTIONS.length}`;
+  window.scrollTo(0,0);
+}
+
+// ═══════════════════════════
+// S0 — ASSIGNMENT
+// ═══════════════════════════
+function s0() {
+  return `${progressDots()}
+  <div class="step-label">Challenge 3 · The Assignment</div>
+  <div class="step-title">Not All Words Count Equally</div>
+
+  ${bit(`I don't read left to right.<br>
+  I look at every word at once — and score each one for relevance.<br>
+  You already know this math.`)}
+
+  <div class="nav-row"><button class="btn" onclick="next()">Start →</button></div>`;
+}
+
+// ═══════════════════════════
+// S1 — EXAMPLE 1: WEIGHTED AVERAGE (SCHOOL)
+// ═══════════════════════════
+function s1() {
+  return `${progressDots()}
+  <div class="step-label">Example 1 · Weighted Average</div>
+  <div class="step-title">You've done this before — at school.</div>
+
+  <p style="font-size:14px;color:var(--text-2);margin-bottom:14px">In a weighted average, not every item counts the same. The final exam matters more than homework — so it gets a bigger weight.</p>
+
+  <table class="grade-table">
+    <tr><th>Assessment</th><th>Score</th><th>Weight</th><th>Contribution</th></tr>
+    <tr><td>Homework</td><td>60</td><td>0.20</td><td>60 × 0.20 = <strong>12</strong></td></tr>
+    <tr><td>Midterm</td><td>70</td><td>0.30</td><td>70 × 0.30 = <strong>21</strong></td></tr>
+    <tr><td>Final</td><td>80</td><td>0.50</td><td>80 × 0.50 = <strong>40</strong></td></tr>
+    <tr><td>Total</td><td></td><td>1.00 ✓</td><td><strong>73</strong></td></tr>
+  </table>
+
+  <div class="callout">
+    Weights always sum to <strong>1.00</strong>. Contribution = score × weight. Add all contributions.
+  </div>
+
+  ${bit(`The final exam counted more — so it got a bigger weight.<br>
+  Sentences work the same way. Some words pull harder.`)}
+
+  <div class="nav-row"><button class="btn" onclick="next()">Practice it →</button></div>`;
+}
+
+// ═══════════════════════════
+// S2 — PRACTICE 1: WEIGHTED AVERAGE
+// ═══════════════════════════
+function s2() {
+  return `${progressDots()}
+  <div class="step-label">Practice 1 · Weighted Average</div>
+  <div class="step-title">Calculate the final grade.</div>
+
+  <div class="callout" style="margin-bottom:14px">
+    Quiz: <strong>50</strong> · weight <strong>0.10</strong> &nbsp;·&nbsp;
+    Project: <strong>75</strong> · weight <strong>0.30</strong> &nbsp;·&nbsp;
+    Final: <strong>85</strong> · weight <strong>0.60</strong>
+  </div>
+
+  <div class="question">
+    <div class="q-label">💡 What is the final grade?</div>
+    <div class="q-text">Multiply each score by its weight, then add. Do the weights sum to 1?</div>
+    <div class="options">
+      ${mcqOpt('s2','A','70.0', false)}
+      ${mcqOpt('s2','B','78.5', true)}
+      ${mcqOpt('s2','C','76.7', false)}
+    </div>
+    <div class="feedback ok" id="fb-s2">
+      Quiz: 50 × 0.10 = <strong>5</strong><br>
+      Project: 75 × 0.30 = <strong>22.5</strong><br>
+      Final: 85 × 0.60 = <strong>51</strong><br>
+      Total: 5 + 22.5 + 51 = <strong>78.5</strong> &nbsp;·&nbsp; Weights: 0.10 + 0.30 + 0.60 = 1.00 ✓
+    </div>
+    <div class="feedback bad" id="fb-s2-wrong">Multiply score × weight for each row, then add all contributions.</div>
+  </div>
+
+  <div class="gap-reveal" id="gap-reveal-s2">
+    ${bit(`Good. Now let's apply the exact same operation to words in a sentence.`)}
+  </div>
+
+  <div class="nav-row"><button class="btn" id="btn-s2" onclick="next()" disabled>Next →</button></div>`;
+}
+
+// ═══════════════════════════
+// S3 — EXAMPLE 2: ATTENTION — RIVER (table only)
+// ═══════════════════════════
+function s3() {
+  return `${progressDots()}
+  <div class="step-label">Example 2 · Attention in Action</div>
+  <div class="step-title">"river" shapes the answer.</div>
+
+  <p style="font-size:14px;color:var(--text-2);margin-bottom:12px">Each word gets a weight. Higher weight = more relevant for predicting the blank.</p>
+
+  <div class="sentence-box river">"The bank by the <strong>river</strong> was ___"</div>
+
+  <table class="attn-table">
+    <tr><th>Word</th><th>Weight</th><th>Word Number</th><th>Contribution</th></tr>
+    <tr><td>The</td><td>0.05</td><td>10</td><td>0.05 × 10 = 0.5</td></tr>
+    <tr><td class="key-word">bank</td><td class="high-weight">0.30</td><td>80</td><td class="high-weight">0.30 × 80 = 24.0</td></tr>
+    <tr><td>by</td><td>0.05</td><td>20</td><td>0.05 × 20 = 1.0</td></tr>
+    <tr><td>the</td><td>0.05</td><td>10</td><td>0.05 × 10 = 0.5</td></tr>
+    <tr><td class="key-word">river</td><td class="high-weight">0.50</td><td>90</td><td class="high-weight">0.50 × 90 = 45.0</td></tr>
+    <tr><td>was</td><td>0.05</td><td>30</td><td>0.05 × 30 = 1.5</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>1.00 ✓</strong></td><td></td><td><strong>72.5</strong></td></tr>
+  </table>
+
+  <div class="nav-row"><button class="btn" onclick="next()">Next →</button></div>`;
+}
+
+// ═══════════════════════════
+// S3B — RIVER RESULT + BIT
+// ═══════════════════════════
+function s3b() {
+  return `${progressDots()}
+  <div class="step-label">Example 2 · Result</div>
+  <div class="step-title">The weighted average picks the word.</div>
+
+  <div class="callout river">
+    Weighted average = <strong>72.5</strong><br>
+    Candidates: <strong>flooded = 75</strong> · closed = 40 · busy = 35<br>
+    72.5 is closest to <strong>flooded (75)</strong> → prediction: <strong>flooded ✓</strong>
+  </div>
+
+  ${bit(`"river" pulled the average toward 75 — and flooded won.<br>
+  Now watch what happens when we swap that one word.`)}
+
+  <div class="nav-row"><button class="btn" onclick="next()">Now watch what happens when we change one word →</button></div>`;
+}
+
+// ═══════════════════════════
+// S4 — EXAMPLE 3: ATTENTION — MARKET (table only)
+// ═══════════════════════════
+function s4() {
+  return `${progressDots()}
+  <div class="step-label">Example 3 · One Word Changed</div>
+  <div class="step-title">"market" changes everything.</div>
+
+  <p style="font-size:14px;color:var(--text-2);margin-bottom:12px">One swap. "Market" shifts "bank" toward financial institution. Word numbers and weights change:</p>
+
+  <div class="sentence-box market">"The bank by the <strong>market</strong> was ___"</div>
+
+  <table class="attn-table">
+    <tr><th>Word</th><th>Weight</th><th>Word Number</th><th>Contribution</th></tr>
+    <tr><td>The</td><td>0.05</td><td>10</td><td>0.05 × 10 = 0.5</td></tr>
+    <tr><td class="key-word">bank</td><td class="high-weight">0.40</td><td>80</td><td class="high-weight">0.40 × 80 = 32.0</td></tr>
+    <tr><td>by</td><td>0.05</td><td>20</td><td>0.05 × 20 = 1.0</td></tr>
+    <tr><td>the</td><td>0.05</td><td>10</td><td>0.05 × 10 = 0.5</td></tr>
+    <tr><td class="key-word">market</td><td class="high-weight">0.40</td><td>30</td><td class="high-weight">0.40 × 30 = 12.0</td></tr>
+    <tr><td>was</td><td>0.05</td><td>30</td><td>0.05 × 30 = 1.5</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>1.00 ✓</strong></td><td></td><td><strong>47.5</strong></td></tr>
+  </table>
+
+  <div class="nav-row"><button class="btn" onclick="next()">Next →</button></div>`;
+}
+
+// ═══════════════════════════
+// S4B — MARKET RESULT + COMPARE + BIT
+// ═══════════════════════════
+function s4b() {
+  return `${progressDots()}
+  <div class="step-label">Example 3 · Result</div>
+  <div class="step-title">One word changed. The answer flipped.</div>
+
+  <div class="callout market">
+    Weighted average = <strong>47.5</strong><br>
+    Candidates: flooded = 75 · <strong>closed = 45</strong> · busy = 50<br>
+    47.5 is closest to <strong>closed (45)</strong> → prediction: <strong>closed ✓</strong>
+  </div>
+
+  <div class="compare-row">
+    <div class="compare-card river-card">
+      <div class="cc-label">🌊 River sentence</div>
+      <div class="cc-sent">"… the river was ___"</div>
+      <div class="cc-avg">72.5</div>
+      <div class="cc-pred">→ <strong>flooded</strong></div>
+    </div>
+    <div class="compare-card market-card">
+      <div class="cc-label">🏪 Market sentence</div>
+      <div class="cc-sent">"… the market was ___"</div>
+      <div class="cc-avg">47.5</div>
+      <div class="cc-pred">→ <strong>closed</strong></div>
+    </div>
+  </div>
+
+  ${bit(`One word changed. The weights shifted. The answer flipped.<br>
+  That's how context works — not magic, just which numbers get the bigger multiplier.`)}
+
+  <div class="nav-row"><button class="btn" onclick="next()">Now you try →</button></div>`;
+}
+
+// ═══════════════════════════
+// S5 — PRACTICE 2: ATTENTION MCQ
+// ═══════════════════════════
+function s5() {
+  return `${progressDots()}
+  <div class="step-label">Practice 2 · Attention</div>
+  <div class="step-title">Calculate the weighted average.</div>
+
+  <div class="sentence-box">"The sky turned <strong>dark</strong> and the <strong>wind</strong> began to ___"</div>
+
+  <div class="callout" style="margin:14px 0">
+    <strong>Weights:</strong> The=0.05 · sky=0.25 · turned=0.05 · <strong>dark=0.30</strong> · and=0.05 · the=0.05 · <strong>wind=0.20</strong> · began=0.05<br>
+    <strong>Word numbers:</strong> sky=70 · dark=85 · wind=75 · began=40 · all others=10
+  </div>
+
+  <div class="question">
+    <div class="q-label">💡 Which word does the AI predict next?</div>
+    <div class="q-text">Calculate the weighted average, then find the nearest candidate.</div>
+    <div class="callout" style="margin-bottom:14px;font-size:13px">
+      Candidates: &nbsp;howl = 78 &nbsp;·&nbsp; shine = 30 &nbsp;·&nbsp; stop = 45
+    </div>
+    <div class="options">
+      ${mcqOpt('s5','A','shine', false)}
+      ${mcqOpt('s5','B','stop', false)}
+      ${mcqOpt('s5','C','howl', true)}
+    </div>
+    <div class="feedback ok" id="fb-s5">
+      Weighted average:<br>
+      sky: 0.25×70=17.5 · dark: 0.30×85=25.5 · wind: 0.20×75=15 · began: 0.05×40=2 · others: 0.20×10=2<br>
+      Total ≈ <strong>62</strong> &nbsp;·&nbsp; Weights sum to 1.00 ✓<br>
+      62 is closest to <strong>howl (78)</strong> → prediction: <strong>howl</strong>
+    </div>
+    <div class="feedback bad" id="fb-s5-wrong">Multiply each word's number by its weight. Add them all up. Which candidate is nearest?</div>
+  </div>
+
+  <div class="gap-reveal" id="gap-reveal-s5">
+    ${bit(`That's attention. Not focus. Not understanding.<br>
+    A weighted average — run across every word at once.<br>
+    Three steps. You've now done all of them.`)}
+  </div>
+
+  <div class="nav-row"><button class="btn" id="btn-s5" onclick="next()" disabled>See the verdict →</button></div>`;
+}
+
+// ═══════════════════════════
+// S6 — CONCEPT UNLOCKED
+// ═══════════════════════════
+function s6() {
+  return `${progressDots()}
+  <div class="step-label">Step 3 Complete</div>
+  <div class="step-title">Context is a weighted average. Nothing more.</div>
+
+  <div class="callout teal">
+    <strong>What you did:</strong><br>
+    Assign each word a weight (0–1, summing to 1) · multiply by word number · add contributions.<br>
+    Different context → different weights → different prediction.
+  </div>
+
+  <div class="tool-unlock">
+    <span class="tool-badge">Concept Unlocked</span>
+    <span class="tool-icon">⚖️</span>
+    <div class="tool-name">Attention</div>
+    <div class="tool-desc">A weighted average across all words in the sentence. Words that matter more get bigger weights. Change one word → weights shift → prediction changes. Same math as a school grade.</div>
+    <div class="bridge">
+      Three steps done.<br>
+      One thing in common — dividing by a total to get a proportion.<br>
+      You saw it three times. You did it yourself. Now you know.
+    </div>
+  </div>
+
+  <div class="nav-row"><button class="btn" onclick="next()">Next →</button></div>`;
+}
+
+// ═══════════════════════════
+// S6B — BIT CLOSING + VERDICT
+// ═══════════════════════════
+function s6b() {
+  return `${progressDots()}
+  <div class="step-label">The Full Picture</div>
+  <div class="step-title">Three steps. One kind of math.</div>
+
+  ${bit(`Every time you type a word and I finish your sentence —<br>
+  here's what happened in that fraction of a second.<br><br>
+  Your words became numbers — coordinates in space.<br>
+  The numbers became probabilities — each score divided by the total.<br>
+  The probabilities were weighted by context — a weighted average across every word.<br><br>
+  Multiply. Add. Divide. Repeat — millions of times.<br>
+  That's not intelligence. That's arithmetic at scale.`)}
+
+  <div class="nav-row">
+    <button class="btn" onclick="window.location.href='ai-verdict.html'">The Verdict →</button>
+  </div>`;
+}
+
+render();
+</script>
+</body>
+</html>

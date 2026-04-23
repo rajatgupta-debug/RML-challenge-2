@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge 1 — Decoding AI · RML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#F5F4FF; --bg-2:#ECEAFF; --card:#FFFFFF;
+  --border:#DDD9FF; --border-strong:#B8B0FF;
+  --shadow:0 6px 24px rgba(30,20,100,0.08);
+  --text:#1E1B4B; --text-2:#4B45A0; --text-3:#8B87C8;
+  --indigo:#5B6AF8; --indigo-bg:#ECEFFE; --indigo-ink:#2D3A8C;
+  --teal:#14B8A6; --teal-bg:#CCFBF1; --teal-ink:#0F766E;
+  --yellow:#F4C430; --orange:#F97316;
+  --purple:#8E6FD8; --purple-bg:#EFE8FC;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-weight:600;line-height:1.4;}
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.topbar-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;}
+.logo{background:var(--indigo);color:white;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.topbar-right{display:flex;align-items:center;gap:16px;}
+.topbar-meta{font-size:13px;color:var(--text-3);font-weight:700;}
+.step-indicator{font-size:12px;color:var(--text-3);font-weight:700;background:var(--bg-2);padding:5px 12px;border-radius:20px;}
+.layout{display:grid;grid-template-columns:260px 1fr;max-width:1200px;margin:0 auto;min-height:calc(100vh - 62px);}
+.sidebar{padding:24px 14px 40px;border-right:1px solid var(--border);background:var(--bg);}
+.sidebar-series-label{font-size:10px;letter-spacing:2px;color:var(--text-3);font-weight:900;text-transform:uppercase;padding:0 12px;margin-bottom:4px;}
+.sidebar-challenge-name{font-size:13px;font-weight:900;color:var(--text);padding:0 12px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:700;color:var(--text-2);transition:all .15s;margin-bottom:3px;border:2px solid transparent;}
+.nav-item:hover:not(.current){background:var(--bg-2);}
+.nav-item.current{background:var(--indigo-bg);color:var(--text);border-color:var(--indigo);}
+.nav-num{width:26px;height:26px;border-radius:8px;background:var(--border);color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;}
+.nav-item.current .nav-num{background:var(--indigo);color:white;}
+.main{padding:32px 40px 80px;min-width:0;}
+.frame{background:var(--card);border-radius:20px;padding:28px 32px;box-shadow:var(--shadow);border:1px solid var(--border);max-width:760px;margin:0 auto;}
+.progress-dots{display:flex;gap:7px;margin-bottom:22px;}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--border);}
+.dot.active{background:var(--indigo);}
+.dot.done{background:var(--teal);}
+.step-label{font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--indigo);margin-bottom:6px;}
+.step-title{font-size:22px;font-weight:900;color:var(--text);margin-bottom:18px;line-height:1.25;letter-spacing:-0.3px;}
+.mascot-row{display:flex;gap:14px;align-items:flex-start;margin:18px 0;}
+.mascot{flex-shrink:0;width:56px;height:56px;}
+.bubble{flex:1;background:var(--indigo-bg);border:2px solid var(--indigo);border-radius:16px;padding:12px 16px;font-size:13px;font-weight:700;line-height:1.55;position:relative;}
+.bubble::before{content:"";position:absolute;left:-10px;top:14px;border:10px solid transparent;border-right-color:var(--indigo);border-left:0;}
+.bubble::after{content:"";position:absolute;left:-7px;top:16px;border:8px solid transparent;border-right-color:var(--indigo-bg);border-left:0;}
+.bubble .name{font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--indigo);margin-bottom:3px;}
+.callout{background:var(--bg-2);border:2px solid var(--border);border-radius:14px;padding:14px 18px;font-size:14px;margin:12px 0;line-height:1.6;}
+.callout.teal{background:var(--teal-bg);border-color:var(--teal);color:var(--teal-ink);}
+.vis-area{background:var(--bg-2);border-radius:16px;padding:18px;margin:16px 0;text-align:center;}
+.question{margin:18px 0;}
+.q-label{font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--indigo);margin-bottom:8px;}
+.q-text{font-size:15px;font-weight:700;color:var(--text);margin-bottom:14px;line-height:1.5;}
+.options{display:flex;flex-direction:column;gap:8px;}
+.opt{border:2px solid var(--border);border-radius:12px;padding:12px 16px;cursor:pointer;font-size:14px;font-weight:700;color:var(--text-2);transition:all .15s;background:var(--card);}
+.opt:hover{border-color:var(--indigo);background:var(--indigo-bg);}
+.opt.correct{border-color:var(--teal);background:var(--teal-bg);color:var(--teal-ink);cursor:default;}
+.opt.wrong{border-color:#EF4444;background:#FEE2E2;color:#991B1B;cursor:default;opacity:0.6;}
+.feedback{display:none;margin-top:12px;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:700;line-height:1.5;}
+.feedback.show{display:block;}
+.feedback.ok{background:var(--teal-bg);border:2px solid var(--teal);color:var(--teal-ink);}
+.feedback.bad{background:#FEE2E2;border:2px solid #EF4444;color:#991B1B;}
+.nav-row{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;}
+.btn{background:var(--indigo);color:white;border:none;border-radius:12px;padding:12px 24px;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit;transition:all .15s;}
+.btn:hover:not(:disabled){background:#4A59E8;transform:translateY(-1px);}
+.btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
+.btn.secondary{background:var(--bg-2);color:var(--text-2);border:2px solid var(--border);}
+.btn.secondary:hover:not(:disabled){background:var(--border);}
+.tool-unlock{background:linear-gradient(135deg,var(--indigo-ink) 0%,var(--indigo) 100%);border-radius:20px;padding:26px;color:white;margin:18px 0;}
+.tool-badge{font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;opacity:0.7;display:block;margin-bottom:10px;}
+.tool-icon{font-size:40px;display:block;margin-bottom:10px;}
+.tool-name{font-size:20px;font-weight:900;margin-bottom:8px;}
+.tool-desc{font-size:14px;opacity:0.85;line-height:1.6;font-weight:600;}
+.bridge{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.2);font-size:14px;opacity:0.8;line-height:1.7;font-weight:600;}
+.gap-reveal{display:none;margin-top:10px;}
+.gap-reveal.show{display:block;}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="bit">
+      <line x1="50" y1="6" x2="50" y2="18" stroke="#4A59E8" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="50" cy="5" r="5" fill="#F4C430"/>
+      <rect x="24" y="16" width="52" height="34" rx="10" fill="#5B6AF8"/>
+      <rect x="31" y="23" width="12" height="12" rx="3" fill="white"/>
+      <rect x="57" y="23" width="12" height="12" rx="3" fill="white"/>
+      <rect x="34" y="26" width="6" height="6" rx="1" fill="#1E1B4B"/>
+      <rect x="60" y="26" width="6" height="6" rx="1" fill="#1E1B4B"/>
+      <rect x="35" y="27" width="2" height="2" fill="white"/>
+      <rect x="61" y="27" width="2" height="2" fill="white"/>
+      <rect x="36" y="39" width="4" height="3" rx="1" fill="rgba(255,255,255,0.7)"/>
+      <rect x="42" y="42" width="4" height="3" rx="1" fill="rgba(255,255,255,0.7)"/>
+      <rect x="48" y="42" width="4" height="3" rx="1" fill="rgba(255,255,255,0.7)"/>
+      <rect x="54" y="39" width="4" height="3" rx="1" fill="rgba(255,255,255,0.7)"/>
+      <rect x="26" y="52" width="48" height="36" rx="10" fill="#4A59E8"/>
+      <rect x="32" y="57" width="36" height="22" rx="5" fill="#1E1B4B"/>
+      <text x="50" y="68" text-anchor="middle" font-family="monospace" font-size="8" fill="#818CF8">1 0 1 0</text>
+      <text x="50" y="76" text-anchor="middle" font-family="monospace" font-size="8" fill="#818CF8">0 1 0 1</text>
+      <rect x="10" y="54" width="14" height="9" rx="4" fill="#4A59E8"/>
+      <rect x="76" y="54" width="14" height="9" rx="4" fill="#4A59E8"/>
+      <rect x="32" y="89" width="14" height="9" rx="4" fill="#4A59E8"/>
+      <rect x="54" y="89" width="14" height="9" rx="4" fill="#4A59E8"/>
+    </g>
+    <linearGradient id="heatGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#BAE6FD"/>
+      <stop offset="45%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#FCA5A5"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="logo">🤖</div>
+    <span>Decoding AI</span>
+    <span style="color:var(--border-strong);margin:0 6px">·</span>
+    <span style="color:var(--text-3);font-size:14px;font-weight:700">RML Challenge</span>
+  </div>
+  <div class="topbar-right">
+    <span class="step-indicator" id="step-indicator">Section 1 of 6</span>
+    <span class="topbar-meta">Challenge 1 of 3</span>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-series-label">Decoding AI</div>
+    <div class="sidebar-challenge-name">Challenge 1 · The Number Behind the Word</div>
+    <nav id="sidebar-nav"></nav>
+  </aside>
+  <main class="main">
+    <div class="frame" id="frame"></div>
+  </main>
+</div>
+
+<script>
+const SERIES = [
+  {icon:'◉', title:'The Brief', file:'ai-hook.html'},
+  {num:1, title:'The Number Behind the Word', current:true},
+  {num:2, title:'The Probability Machine', file:'ai-ch2-softmax.html'},
+  {num:3, title:'Not All Words Count Equally', file:'ai-ch3-attention.html'},
+  {icon:'★', title:'The Verdict', file:'ai-verdict.html'},
+];
+document.getElementById('sidebar-nav').innerHTML = SERIES.map(c => {
+  const cls = c.current ? 'current' : '';
+  const click = c.current ? '' : `onclick="window.location.href='${c.file}'"`;
+  return `<div class="nav-item ${cls}" ${click}><div class="nav-num">${c.num||c.icon}</div><div>${c.title}</div></div>`;
+}).join('');
+
+let current = 0;
+const SECTIONS = [s0, s1, s2, s3, s4, s5, s6];
+
+function progressDots() {
+  return `<div class="progress-dots">${SECTIONS.map((_,i) =>
+    `<div class="dot ${i<current?'done':i===current?'active':''}"></div>`
+  ).join('')}</div>`;
+}
+
+function bit(text) {
+  return `<div class="mascot-row">
+    <svg class="mascot" viewBox="0 0 100 100"><use href="#bit"/></svg>
+    <div class="bubble"><div class="name">BIT</div>${text}</div>
+  </div>`;
+}
+
+function mcqOpt(group, letter, text, correct) {
+  return `<div class="opt" id="opt-${group}-${letter}" onclick="handleMCQ('${group}','${letter}',${correct})">${letter}. ${text}</div>`;
+}
+
+function handleMCQ(group, letter, isCorrect) {
+  const all = document.querySelectorAll(`.opt[id^="opt-${group}-"]`);
+  if (isCorrect) {
+    all.forEach(el => { el.onclick = null; });
+    document.getElementById(`opt-${group}-${letter}`).classList.add('correct');
+    const fb = document.getElementById(`fb-${group}`);
+    if (fb) { fb.classList.add('show'); }
+    const gr = document.getElementById(`gap-reveal-${group}`);
+    if (gr) { gr.classList.add('show'); }
+    const btn = document.getElementById(`btn-${group}`);
+    if (btn) btn.disabled = false;
+  } else {
+    document.getElementById(`opt-${group}-${letter}`).classList.add('wrong');
+    document.getElementById(`opt-${group}-${letter}`).onclick = null;
+    const fb = document.getElementById(`fb-${group}-wrong`);
+    if (fb) { fb.classList.add('show'); setTimeout(() => fb.classList.remove('show'), 2000); }
+  }
+}
+
+function next() {
+  current++;
+  render();
+}
+
+function render() {
+  document.getElementById('frame').innerHTML = SECTIONS[current]();
+  document.getElementById('step-indicator').textContent = `Section ${current+1} of ${SECTIONS.length}`;
+  window.scrollTo(0,0);
+}
+
+// ═══════════════════════════
+// S0 — ASSIGNMENT
+// ═══════════════════════════
+function s0() {
+  return `${progressDots()}
+  <div class="step-label">Challenge 1 · The Assignment</div>
+  <div class="step-title">The Number Behind the Word</div>
+
+  ${bit(`Before I can predict anything, I have to do something strange.<br>
+  I have to forget what words mean — and turn them into numbers.`)}
+
+  <div class="nav-row"><button class="btn" onclick="next()">Show me →</button></div>`;
+}
+
+// ═══════════════════════════
+// S1 — EXAMPLE 1: NUMBER LINE
+// ═══════════════════════════
+function s1() {
+  return `${progressDots()}
+  <div class="step-label">Example 1 · One Dimension</div>
+  <div class="step-title">One quality. One number.</div>
+
+  <p style="font-size:14px;color:var(--text-2);margin-bottom:14px">Pick one quality: <strong>Heat</strong>. Scale 0 (ice cold) → 100 (scorching). Every word gets a score.</p>
+
+  <div class="vis-area">
+    <svg viewBox="0 0 420 150" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;overflow:visible">
+      <!-- Heat gradient bar -->
+      <rect x="22" y="72" width="376" height="10" rx="5" fill="url(#heatGrad)"/>
+      <!-- Tick marks -->
+      <line x1="22" y1="68" x2="22" y2="82" stroke="#B8B0FF" stroke-width="1.5"/>
+      <line x1="116" y1="68" x2="116" y2="82" stroke="#B8B0FF" stroke-width="1.5"/>
+      <line x1="210" y1="68" x2="210" y2="82" stroke="#B8B0FF" stroke-width="1.5"/>
+      <line x1="304" y1="68" x2="304" y2="82" stroke="#B8B0FF" stroke-width="1.5"/>
+      <line x1="398" y1="68" x2="398" y2="82" stroke="#B8B0FF" stroke-width="1.5"/>
+      <text x="22" y="96" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">0</text>
+      <text x="116" y="96" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">25</text>
+      <text x="210" y="96" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">50</text>
+      <text x="304" y="96" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">75</text>
+      <text x="398" y="96" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">100</text>
+      <!-- scale: x = 22 + val*3.76 -->
+      <!-- Blizzard=5 → 40.8 | Cold=20 → 97.2 | Warm=65 → 266.4 | Hot=85 → 341.6 | Volcano=98 → 390.5 -->
+      <!-- ABOVE: Blizzard, Warm, Volcano -->
+      <circle cx="41" cy="77" r="9" fill="white" stroke="#0284C7" stroke-width="2.5"/>
+      <text x="41" y="57" text-anchor="middle" font-size="10" font-weight="800" fill="#0284C7" font-family="Nunito">Blizzard</text>
+      <text x="41" y="46" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">5</text>
+
+      <circle cx="266" cy="77" r="9" fill="white" stroke="#B45309" stroke-width="2.5"/>
+      <text x="266" y="57" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309" font-family="Nunito">Warm</text>
+      <text x="266" y="46" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">65</text>
+
+      <circle cx="391" cy="77" r="9" fill="white" stroke="#991B1B" stroke-width="2.5"/>
+      <text x="391" y="57" text-anchor="middle" font-size="10" font-weight="800" fill="#991B1B" font-family="Nunito">Volcano</text>
+      <text x="391" y="46" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">98</text>
+
+      <!-- BELOW: Cold, Hot -->
+      <circle cx="97" cy="77" r="9" fill="white" stroke="#2563EB" stroke-width="2.5"/>
+      <text x="97" y="103" text-anchor="middle" font-size="10" font-weight="800" fill="#2563EB" font-family="Nunito">Cold</text>
+      <text x="97" y="114" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">20</text>
+
+      <circle cx="342" cy="77" r="9" fill="white" stroke="#DC2626" stroke-width="2.5"/>
+      <text x="342" y="103" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626" font-family="Nunito">Hot</text>
+      <text x="342" y="114" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">85</text>
+
+      <!-- Distance: Cold→Warm -->
+      <line x1="97" y1="130" x2="266" y2="130" stroke="#5B6AF8" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="97" y1="127" x2="97" y2="133" stroke="#5B6AF8" stroke-width="1.5"/>
+      <line x1="266" y1="127" x2="266" y2="133" stroke="#5B6AF8" stroke-width="1.5"/>
+      <text x="181" y="126" text-anchor="middle" font-size="10" font-weight="700" fill="#5B6AF8" font-family="Nunito">gap = 45</text>
+
+      <!-- Distance: Cold→Volcano -->
+      <line x1="97" y1="145" x2="391" y2="145" stroke="#8E6FD8" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="97" y1="142" x2="97" y2="148" stroke="#8E6FD8" stroke-width="1.5"/>
+      <line x1="391" y1="142" x2="391" y2="148" stroke="#8E6FD8" stroke-width="1.5"/>
+      <text x="244" y="141" text-anchor="middle" font-size="10" font-weight="700" fill="#8E6FD8" font-family="Nunito">gap = 78</text>
+    </svg>
+  </div>
+
+  <div class="callout">
+    Cold → Warm: 65 − 20 = <strong>45</strong> &nbsp;·&nbsp;
+    Cold → Volcano: 98 − 20 = <strong>78</strong><br>
+    <span style="opacity:0.75;font-size:13px">Smaller gap = more similar.</span>
+  </div>
+
+  ${bit(`No reading. No understanding. Just measuring distance.`)}
+
+  <div class="nav-row"><button class="btn" onclick="next()">Next →</button></div>`;
+}
+
+// ═══════════════════════════
+// S2 — PRACTICE 1
+// ═══════════════════════════
+function s2() {
+  return `${progressDots()}
+  <div class="step-label">Practice 1 · Heat Scale</div>
+  <div class="step-title">Which two words are closest?</div>
+
+  <div class="vis-area">
+    <svg viewBox="0 0 420 90" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto">
+      <rect x="22" y="38" width="376" height="10" rx="5" fill="url(#heatGrad)"/>
+      <text x="22" y="60" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">0</text>
+      <text x="210" y="60" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">50</text>
+      <text x="398" y="60" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">100</text>
+      <!-- Arctic≈5 → x=40.8≈41 | Lukewarm≈45 → x=191.2≈191 | Tropical≈80 → x=322.8≈323 -->
+      <!-- ABOVE: Arctic, Tropical -->
+      <circle cx="41" cy="43" r="9" fill="white" stroke="#0284C7" stroke-width="2.5"/>
+      <text x="41" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#0284C7" font-family="Nunito">Arctic</text>
+      <text x="41" y="12" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">≈5</text>
+
+      <circle cx="323" cy="43" r="9" fill="white" stroke="#DC2626" stroke-width="2.5"/>
+      <text x="323" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626" font-family="Nunito">Tropical</text>
+      <text x="323" y="12" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">≈80</text>
+
+      <!-- BELOW: Lukewarm -->
+      <circle cx="191" cy="43" r="9" fill="white" stroke="#B45309" stroke-width="2.5"/>
+      <text x="191" y="66" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309" font-family="Nunito">Lukewarm</text>
+      <text x="191" y="77" text-anchor="middle" font-size="9" fill="#8B87C8" font-family="Nunito">≈45</text>
+    </svg>
+  </div>
+
+  <div class="question">
+    <div class="q-label">💡 Which two words are closest in meaning?</div>
+    <div class="options">
+      ${mcqOpt('s2','A','Arctic and Lukewarm', false)}
+      ${mcqOpt('s2','B','Lukewarm and Tropical', true)}
+      ${mcqOpt('s2','C','Arctic and Tropical', false)}
+    </div>
+    <div class="feedback ok" id="fb-s2">Lukewarm(45) and Tropical(80): gap = <strong>35</strong>. That's the smallest.<br>Arctic→Lukewarm = 40. Arctic→Tropical = 75.</div>
+    <div class="feedback bad" id="fb-s2-wrong">Calculate the gap for each pair. Smaller gap = closer words.</div>
+  </div>
+
+  <div class="gap-reveal" id="gap-reveal-s2">
+    ${bit(`Good. One quality, one number line. But words have more than one quality. Let's add a second.`)}
+  </div>
+
+  <div class="nav-row"><button class="btn" id="btn-s2" onclick="next()" disabled>Next →</button></div>`;
+}
+
+// ═══════════════════════════
+// S3 — EXAMPLE 2: 2D GRID
+// Words: Kitten(42,8) Lion(48,92) Candle(78,38) Bonfire(88,65)
+// Scale: x=40+(heat*2.6), y=252-(danger*2.32)
+// Kitten→(149,233) Lion→(165,39) Candle→(243,164) Bonfire→(269,101)
+// Closest pair: Candle+Bonfire (gap≈29). Kitten+Lion: Heat gap=6, Danger gap=84
+// ═══════════════════════════
+let gridBeat = 0;
+function s3() {
+  gridBeat = 0;
+  return `${progressDots()}
+  <div class="step-label">Example 2 · Two Dimensions</div>
+  <div class="step-title">Add a second quality: Danger.</div>
+
+  <div class="vis-area">
+    <svg viewBox="0 0 340 275" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto">
+      <line x1="40" y1="20" x2="40" y2="252" stroke="#DDD9FF" stroke-width="1.5"/>
+      <line x1="40" y1="252" x2="300" y2="252" stroke="#DDD9FF" stroke-width="1.5"/>
+      <line x1="105" y1="20" x2="105" y2="252" stroke="#ECEAFF" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="170" y1="20" x2="170" y2="252" stroke="#ECEAFF" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="235" y1="20" x2="235" y2="252" stroke="#ECEAFF" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="300" y1="20" x2="300" y2="252" stroke="#DDD9FF" stroke-width="1.5"/>
+      <line x1="40" y1="194.5" x2="300" y2="194.5" stroke="#ECEAFF" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="40" y1="137" x2="300" y2="137" stroke="#ECEAFF" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="40" y1="79.5" x2="300" y2="79.5" stroke="#ECEAFF" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="40" y1="20" x2="300" y2="20" stroke="#DDD9FF" stroke-width="1.5"/>
+      <text x="170" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#4B45A0" font-family="Nunito">Heat →</text>
+      <text x="12" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#4B45A0" font-family="Nunito" transform="rotate(-90,12,136)">Danger ↑</text>
+      <text x="40" y="265" text-anchor="middle" font-size="8" fill="#8B87C8" font-family="Nunito">0</text>
+      <text x="105" y="265" text-anchor="middle" font-size="8" fill="#8B87C8" font-family="Nunito">25</text>
+      <text x="170" y="265" text-anchor="middle" font-size="8" fill="#8B87C8" font-family="Nunito">50</text>
+      <text x="235" y="265" text-anchor="middle" font-size="8" fill="#8B87C8" font-family="Nunito">75</text>
+      <text x="300" y="265" text-anchor="middle" font-size="8" fill="#8B87C8" font-family="Nunito">100</text>
+      <text x="34" y="255" text-anchor="end" font-size="8" fill="#8B87C8" font-family="Nunito">0</text>
+      <text x="34" y="198" text-anchor="end" font-size="8" fill="#8B87C8" font-family="Nunito">25</text>
+      <text x="34" y="140" text-anchor="end" font-size="8" fill="#8B87C8" font-family="Nunito">50</text>
+      <text x="34" y="83" text-anchor="end" font-size="8" fill="#8B87C8" font-family="Nunito">75</text>
+      <text x="34" y="24" text-anchor="end" font-size="8" fill="#8B87C8" font-family="Nunito">100</text>
+      <!-- Kitten (42,8) → (149,233) -->
+      <circle cx="149" cy="233" r="10" fill="#DFF5EF" stroke="#14B8A6" stroke-width="2.5"/>
+      <text x="161" y="237" font-size="10" font-weight="800" fill="#0F766E" font-family="Nunito">Kitten</text>
+      <!-- Lion (48,92) → (165,39) -->
+      <circle cx="165" cy="39" r="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+      <text x="177" y="43" font-size="10" font-weight="800" fill="#D97706" font-family="Nunito">Lion</text>
+      <!-- Candle (78,38) → (243,164) -->
+      <circle cx="243" cy="164" r="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.5"/>
+      <text x="255" y="168" font-size="10" font-weight="800" fill="#CA8A04" font-family="Nunito">Candle</text>
+      <!-- Bonfire (88,65) → (269,101) -->
+      <circle cx="269" cy="101" r="10" fill="#FEE2E2" stroke="#EF4444" stroke-width="2.5"/>
+      <text x="211" y="97" font-size="10" font-weight="800" fill="#DC2626" font-family="Nunito">Bonfire</text>
+    </svg>
+  </div>
+
+  <div id="g-beat-0" class="callout">Which two words sit closest on this grid?</div>
+
+  <div id="g-beat-1" class="callout" style="display:none">
+    <strong>Candle (78, 38) vs Bonfire (88, 65)</strong><br>
+    Heat gap: <strong>10</strong> &nbsp;·&nbsp; Danger gap: <strong>27</strong> → close on both axes.
+  </div>
+
+  <div id="g-beat-2" class="callout" style="display:none">
+    <strong>Kitten (42, 8) vs Lion (48, 92)</strong><br>
+    Heat gap: <strong>6</strong> — almost identical. Danger gap: <strong>84</strong> — worlds apart.<br>
+    <span style="font-size:13px;opacity:0.8">Close on one axis doesn't mean close overall.</span>
+  </div>
+
+  <div id="g-beat-3" class="callout teal" style="display:none">
+    <strong>Candle and Bonfire are the closest pair.</strong> Both hot, similar danger level — makes sense.<br>
+    Kitten and Lion: same heat, completely different danger. One number wasn't enough to see that.
+  </div>
+
+  <div class="nav-row">
+    <button class="btn secondary" id="btn-g-beat" onclick="nextGridBeat()">Next comparison →</button>
+    <button class="btn" id="btn-s3" onclick="next()" disabled>Next →</button>
+  </div>`;
+}
+
+function nextGridBeat() {
+  gridBeat++;
+  document.getElementById('g-beat-' + gridBeat).style.display = 'block';
+  if (gridBeat >= 3) {
+    document.getElementById('btn-g-beat').style.display = 'none';
+    document.getElementById('btn-s3').disabled = false;
+  }
+}
+
+// ═══════════════════════════
+// S4 — PRACTICE 2: 2D GRID MCQ
+// ═══════════════════════════
+function s4() {
+  return `${progressDots()}
+  <div class="step-label">Practice 2 · Heat + Danger</div>
+  <div class="step-title">Which two words are closest on the grid?</div>
+
+  <div class="vis-area">
+    <!-- Campfire(85,55)→(261,125)  Puppy(40,10)→(144,229)  Shark(55,85)→(183,57) -->
+    <svg viewBox="0 0 340 275" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto">
+      <line x1="40" y1="20" x2="40" y2="252" stroke="#DDD9FF" stroke-width="1.5"/>
+      <line x1="40" y1="252" x2="300" y2="252" stroke="#DDD9FF" stroke-width="1.5"/>
+      <line x1="105" y1="20" x2="105" y2="252" stroke="#ECEAFF" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="170" y1="20" x2="170" y2="252" stroke="#ECEAFF" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="235" y1="20" x2="235" y2="252" stroke="#ECEAFF" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="300" y1="20" x2="300" y2="252" stroke="#DDD9FF" stroke-width="1.5"/>
+      <line x1="40" y1="194.5" x2="300" y2="194.5" stroke="#ECEAFF" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="40" y1="137" x2="300" y2="137" stroke="#ECEAFF" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="40" y1="79.5" x2="300" y2="79.5" stroke="#ECEAFF" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="40" y1="20" x2="300" y2="20" stroke="#DDD9FF" stroke-width="1.5"/>
+      <text x="170" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#4B45A0" font-family="Nunito">Heat →</text>
+      <text x="12" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#4B45A0" font-family="Nunito" transform="rotate(-90,12,136)">Danger ↑</text>
+      <text x="40" y="265" text-anchor="middle" font-size="8" fill="#8B87C8" font-family="Nunito">0</text>
+      <text x="105" y="265" text-anchor="middle" font-size="8" fill="#8B87C8" font-family="Nunito">25</text>
+      <text x="170" y="265" text-anchor="middle" font-size="8" fill="#8B87C8" font-family="Nunito">50</text>
+      <text x="235" y="265" text-anchor="middle" font-size="8" fill="#8B87C8" font-family="Nunito">75</text>
+      <text x="300" y="265" text-anchor="middle" font-size="8" fill="#8B87C8" font-family="Nunito">100</text>
+      <text x="34" y="255" text-anchor="end" font-size="8" fill="#8B87C8" font-family="Nunito">0</text>
+      <text x="34" y="198" text-anchor="end" font-size="8" fill="#8B87C8" font-family="Nunito">25</text>
+      <text x="34" y="140" text-anchor="end" font-size="8" fill="#8B87C8" font-family="Nunito">50</text>
+      <text x="34" y="83" text-anchor="end" font-size="8" fill="#8B87C8" font-family="Nunito">75</text>
+      <text x="34" y="24" text-anchor="end" font-size="8" fill="#8B87C8" font-family="Nunito">100</text>
+      <!-- Campfire (85,55) → (261,125) -->
+      <circle cx="261" cy="125" r="10" fill="#FEE2E2" stroke="#EF4444" stroke-width="2.5"/>
+      <text x="261" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626" font-family="Nunito">Campfire</text>
+      <!-- Puppy (40,10) → (144,229) -->
+      <circle cx="144" cy="229" r="10" fill="#DFF5EF" stroke="#14B8A6" stroke-width="2.5"/>
+      <text x="155" y="232" font-size="10" font-weight="800" fill="#0F766E" font-family="Nunito">Puppy</text>
+      <!-- Shark (55,85) → (183,56) -->
+      <circle cx="183" cy="56" r="10" fill="#ECEFFE" stroke="#5B6AF8" stroke-width="2.5"/>
+      <text x="194" y="59" font-size="10" font-weight="800" fill="#2D3A8C" font-family="Nunito">Shark</text>
+    </svg>
+  </div>
+
+  <div class="question">
+    <div class="q-label">💡 Which pair is closest on this grid?</div>
+    <div class="options">
+      ${mcqOpt('s4','A','Puppy and Campfire', false)}
+      ${mcqOpt('s4','B','Campfire and Shark', true)}
+      ${mcqOpt('s4','C','Puppy and Shark', false)}
+    </div>
+    <div class="feedback ok" id="fb-s4">
+      <strong>Campfire (85,55) and Shark (55,85):</strong> Heat gap = 30, Danger gap = 30 → distance ≈ 42.<br>
+      Puppy↔Campfire ≈ 64. Puppy↔Shark ≈ 77. Campfire and Shark are closest — even though they seem like opposites!
+    </div>
+    <div class="feedback bad" id="fb-s4-wrong">Calculate the gaps for each axis — then think about which pair has the smallest combined distance.</div>
+  </div>
+
+  <div class="gap-reveal" id="gap-reveal-s4">
+    ${bit(`You just did what I do before reading a single sentence.<br>Every word — a number. Every number — a position. That's step one.`)}
+  </div>
+
+  <div class="nav-row"><button class="btn" id="btn-s4" onclick="next()" disabled>Next →</button></div>`;
+}
+
+// ═══════════════════════════
+// S5 — CONCEPT UNLOCKED
+// ═══════════════════════════
+function s5() {
+  return `${progressDots()}
+  <div class="step-label">Step 1 Complete</div>
+  <div class="step-title">Words are now numbers in space.</div>
+
+  <div class="callout teal" style="margin:18px 0">
+    <strong>What you did:</strong><br>
+    Each word → a set of numbers (one per quality).<br>
+    Each set of numbers → a position in space.<br>
+    Closer positions → more similar words.
+  </div>
+
+  <div class="tool-unlock">
+    <span class="tool-badge">Concept Unlocked</span>
+    <span class="tool-icon">🔢</span>
+    <div class="tool-name">Word Embeddings</div>
+    <div class="tool-desc">Every word has a coordinate in a high-dimensional space. Similar words sit close together. The AI uses those positions — not the words themselves — to think.</div>
+    <div class="bridge">
+      Real LLMs: 768 dimensions per word.<br>
+      The math you just did: identical.<br>
+      Next up — how the AI picks what comes next.
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn" onclick="next()">Next →</button>
+  </div>`;
+}
+
+// ═══════════════════════════
+// S6 — BRIDGE TO CHALLENGE 2
+// ═══════════════════════════
+function s6() {
+  return `${progressDots()}
+  <div class="step-label">Up Next</div>
+  <div class="step-title">How does the AI pick what comes next?</div>
+
+  ${bit(`Words are now numbers sitting in space.<br>But how do I decide which word comes <em>next</em>?<br>I count.`)}
+
+  <div class="nav-row">
+    <button class="btn" onclick="window.location.href='ai-ch2-softmax.html'">Challenge 2: The Probability Machine →</button>
+  </div>`;
+}
+
+render();
+</script>
+</body>
+</html>
